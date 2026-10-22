@@ -1,6 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getChapter, getNeighbors, getSection } from "@/content/ebook";
+import { Markdown } from "@/components/portal/Markdown";
+import { SampleBadge } from "@/components/portal/MaterialAction";
 
 export const Route = createFileRoute("/ebook/$capitulo/$secao")({
   loader: ({ params }) => {
@@ -28,16 +30,17 @@ function SectionPage() {
   const { prev, next } = getNeighbors(capitulo, secao);
   return (
     <article className="mx-auto max-w-3xl px-5 py-10 md:px-12">
+      {c.isSample && <div className="mb-4"><SampleBadge>Capítulo de exemplo — conteúdo original ainda não integrado</SampleBadge></div>}
       <Link to="/ebook/$capitulo" params={{ capitulo: c.slug }} className="text-sm font-semibold uppercase tracking-widest text-primary hover:underline">
         {c.title}
       </Link>
       <div className="reading">
         <h1 className="mt-2 text-4xl leading-tight">{s.title}</h1>
-        {s.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+        {s.markdown && <Markdown>{s.markdown}</Markdown>}
         {s.subsections.map((sub) => (
           <section key={sub.id} id={sub.id} className="scroll-mt-24">
             <h2>{sub.title}</h2>
-            {sub.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+            {sub.markdown && <Markdown>{sub.markdown}</Markdown>}
           </section>
         ))}
       </div>
