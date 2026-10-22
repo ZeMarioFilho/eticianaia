@@ -305,7 +305,9 @@ Por essa razão, a discussão sobre Inteligência Artificial e plataformas digit
 
 A sociedade contemporânea passa, gradualmente, a ser organizada por sistemas capazes de observar, interpretar e influenciar comportamento em escala inédita na história.
 
-E talvez uma das características mais complexas desse processo seja justamente sua invisibilidade cotidiana. **Reflexão crítica**
+E talvez uma das características mais complexas desse processo seja justamente sua invisibilidade cotidiana.
+
+#### Reflexão crítica
 
 “Quanto mais personalizada se torna a experiência digital, maior tende a ser a invisibilidade da influência algorítmica sobre comportamento humano.”
 
@@ -1069,7 +1071,9 @@ Esse processo amplia o chamado poder algorítmico.
 
 O poder algorítmico pode ser compreendido como a capacidade de sistemas automatizados influenciarem comportamentos, decisões e dinâmicas sociais por meio da organização invisível de informações e experiências digitais.
 
-Diferentemente de formas tradicionais de poder, os algoritmos frequentemente operam de maneira silenciosa. Os usuários raramente percebem:
+Diferentemente de formas tradicionais de poder, os algoritmos frequentemente operam de maneira silenciosa.
+
+Os usuários raramente percebem:
 
 - quais critérios organizam os conteúdos;
 - quais interesses influenciam recomendações;
@@ -1135,7 +1139,9 @@ Por isso, compreender os impactos da Inteligência Artificial exige reconhecer q
 
 Título: **“As plataformas digitais mostram conteúdos relevantes ou aprendem continuamente a capturar atenção humana?”**
 
-As plataformas digitais costumam apresentar a personalização algorítmica como um mecanismo voltado para melhorar a experiência dos usuários. Recomendações de filmes, músicas, notícias, produtos e conteúdos aparecem como soluções práticas para facilitar acesso à informação e tornar ambientes digitais mais eficientes. De fato, existe conveniência nesse modelo.
+As plataformas digitais costumam apresentar a personalização algorítmica como um mecanismo voltado para melhorar a experiência dos usuários. Recomendações de filmes, músicas, notícias, produtos e conteúdos aparecem como soluções práticas para facilitar acesso à informação e tornar ambientes digitais mais eficientes.
+
+De fato, existe conveniência nesse modelo.
 
 Os algoritmos conseguem reduzir excesso de informação, personalizar experiências e oferecer conteúdos potencialmente mais relevantes para cada indivíduo. Em uma sociedade marcada por enorme volume de dados e estímulos digitais, sistemas de recomendação ajudam usuários a navegar em ambientes cada vez mais complexos.
 
@@ -1746,7 +1752,9 @@ No próximo capítulo, avançaremos para uma das questões mais importantes rela
 
 ### 1.9.1. Atividade 1 — Observando algoritmos no cotidiano
 
-Escolha uma plataforma digital que você utiliza frequentemente (Instagram, TikTok, YouTube, Spotify ou outra). Durante um dia, observe:
+Escolha uma plataforma digital que você utiliza frequentemente (Instagram, TikTok, YouTube, Spotify ou outra).
+
+Durante um dia, observe:
 
 - quais conteúdos aparecem com maior frequência;
 - quais anúncios são exibidos;
