@@ -1,4 +1,6 @@
 import { QueryClient } from "@tanstack/react-query";
+import { createHash } from "node:crypto";
+import revisedMarkdown from "@/content/ebook/capitulo-1.md?raw";
 import { createRouter } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 import { routeTree } from "@/routeTree.gen";
@@ -6,9 +8,10 @@ import { chapters, findAnchor, getChapter, getNeighbors, getRedirect, readingSta
 import { markdownToPlain, parseChapterMarkdown } from "@/content/ebook-parser";
 import { buildIndex, searchEbook } from "@/content/search";
 
-const cap1 = getChapter("capitulo-1")!;
-const abertura = getChapter("abertura")!;
-const wordsOf = (c: typeof cap1) =>
+const cap1 = getChapter("capitulo-1");
+const abertura = getChapter("abertura");
+if (!cap1 || !abertura) throw new Error("Capítulos obrigatórios ausentes");
+const wordsOf = (c: NonNullable<typeof cap1>) =>
   markdownToPlain(c.sections.flatMap((s) => [s.title, s.markdown, ...s.subsections.flatMap((x) => [x.title, x.markdown])]).join(" ")).split(" ").length;
 
 const BLOCOS = [
@@ -32,33 +35,34 @@ describe("Capítulo 1 em Markdown", () => {
       "1.3. Abertura provocativa",
       "1.4.1. Bloco 1 - IA Como Infraestrutura Invisível",
       "1.4.2. Bloco 2 - Dados, Poder e Capitalismo de Vigilância",
-      "1.4.5. Bloco 3 - IA Generativa e a Nova Relação com o Conhecimento",
-      "1.4.6. Bloco 4 - Transformação Social e Institucional",
-      "1.2. IA em Debate",
-      "1.3. Casos reais/aplicações",
-      "1.4. Reflexões críticas",
-      "1.5. Fechamento conceitual",
-      "1.6. Perguntas para discussão",
-      "1.7. Sugestões de atividade/interação com IA",
-      "1.8. PARA APROFUNDAR",
+      "1.4.3. Bloco 3 - IA Generativa e a Nova Relação com o Conhecimento",
+      "1.4.4. Bloco 4 - Transformação Social e Institucional",
+      "1.5. IA em Debate",
+      "1.6. Casos reais/aplicações",
+      "1.7. Fechamento conceitual",
+      "1.8. Perguntas para discussão",
+      "1.9. Sugestões de atividade/interação com IA",
+      "1.10. PARA APROFUNDAR",
     ]);
     expect(cap1.sections.filter((s) => s.group === "1.4. Blocos temáticos").map((s) => s.slug)).toEqual(BLOCOS);
   });
 
-  it("mantém os itens curtos no fim do bloco anterior, em destaque", () => {
-    const majors = (slug: string) => cap1.sections.find((s) => s.slug === slug)!.subsections.filter((x) => x.major).map((x) => x.title);
-    expect(majors(BLOCOS[1]!)).toEqual(["1.4.3. Reflexão crítica", "1.4.4. IA EM DEBATE #1"]);
-    expect(majors(BLOCOS[2]!)).toEqual(["1.1.1. IA EM DEBATE #2"]);
-    expect(majors(BLOCOS[0]!)).toEqual([]);
-    expect(majors(BLOCOS[3]!)).toEqual([]);
+  it("mantém reflexões sem números e remissões aos debates conforme o PDF revisado", () => {
+    expect(cap1.sections.flatMap((s) => s.subsections).filter((x) => x.major)).toEqual([]);
+    const b2 = cap1.sections.find((s) => s.slug === BLOCOS[1]);
+    expect(b2?.subsections.at(-1)?.title).toBe("Reflexão crítica");
+    expect(b2?.subsections.at(-1)?.markdown).toContain('Ver o item “IA EM DEBATE #1” - Título:');
+    const b3 = cap1.sections.find((s) => s.slug === BLOCOS[2]);
+    expect(b3?.subsections.at(-1)?.markdown).toContain('Ver o item “IA EM DEBATE #2” - Título:');
   });
 
-  it("lista os itens 1.4.x.x como âncoras do bloco", () => {
-    const b1 = cap1.sections.find((s) => s.slug === BLOCOS[0])!;
-    expect(b1.subsections.map((x) => x.title.split(" ")[0])).toEqual(["1.4.1.1.", "1.4.1.2.", "1.4.1.3.", "1.4.1.4.", "1.4.1.5."]);
+  it("lista os subtítulos sem numeração como âncoras estáveis do bloco", () => {
+    const b1 = cap1.sections.find((s) => s.slug === BLOCOS[0]);
+    expect(b1?.subsections.map((x) => x.title)).toEqual(["A Presença Invisível da IA", "Da Busca à Recomendação Automatizada", "Plataformas Digitais e Comportamento", "Reflexão crítica", "IA como Infraestrutura Social"]);
+    expect(b1?.subsections[0]?.id).toBe("a-presenca-invisivel-da-ia");
   });
 
-  it("gera endereços únicos mesmo com numeração repetida no original", () => {
+  it("gera endereços únicos após a revisão da numeração", () => {
     const slugs = cap1.sections.map((s) => s.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
   });
@@ -67,6 +71,21 @@ describe("Capítulo 1 em Markdown", () => {
     const w = wordsOf(cap1);
     expect(w).toBeGreaterThan(10300);
     expect(w).toBeLessThan(10500);
+  });
+
+  it("preserva todas as palavras conferidas no PDF revisado, sem alterações ou duplicação", () => {
+    const body = revisedMarkdown.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "");
+    const plain = body.replace(/^#{1,6}\s+/gm, "").replace(/^\s*(?:-|\d+\.)\s+/gm, "").replace(/\*\*/g, "").split(/\s+/).filter(Boolean).join(" ");
+    expect(plain.split(" ")).toHaveLength(10401);
+    expect(createHash("sha256").update(plain).digest("hex")).toBe("0d233329bc60b2357e59dc318a3267327ba47943207783c937e6143bf6fb8dfd");
+  });
+
+  it("organiza debates, casos, atividades e referências com a numeração revisada", () => {
+    const numbers = (slug: string) => cap1.sections.find((s) => s.slug === slug)?.subsections.map((s) => s.title.split(" ")[0]);
+    expect(numbers("ia-em-debate")).toEqual(["1.5.1.", "1.5.2."]);
+    expect(numbers("casos-reais-aplicacoes")).toEqual(["1.6.1.", "1.6.2.", "1.6.3.", "1.6.4."]);
+    expect(numbers("sugestoes-de-atividade-interacao-com-ia")).toEqual(["1.9.1.", "1.9.2.", "1.9.3.", "1.9.4.", "1.9.5.", "1.9.6."]);
+    expect(numbers("para-aprofundar")).toEqual(["1.10.1.", "1.10.2."]);
   });
 
   it("separa os parágrafos confirmados pelo PDF", () => {
@@ -107,7 +126,7 @@ describe("navegação", () => {
     expect(topics.map((t) => t.chapter.slug).filter((s, i, a) => a.indexOf(s) === i)).toEqual(["abertura", "capitulo-1", "capitulo-2"]);
     expect(getNeighbors("abertura", "introducao").next?.section.slug).toBe("grande-pergunta-do-capitulo");
     expect(getNeighbors("capitulo-1", "abertura-provocativa").next?.section.slug).toBe(BLOCOS[0]);
-    expect(getNeighbors("capitulo-1", BLOCOS[3]!).next?.section.slug).toBe("ia-em-debate");
+    expect(getNeighbors("capitulo-1", BLOCOS[3] ?? "").next?.section.slug).toBe("ia-em-debate");
     expect(getNeighbors("capitulo-1", "para-aprofundar").next?.chapter.slug).toBe("capitulo-2");
   });
 
@@ -115,10 +134,15 @@ describe("navegação", () => {
     expect(getRedirect("capitulo-1", "blocos-tematicos")).toBe(BLOCOS[0]);
   });
 
+  it("a página editorial removida no PDF revisado redireciona ao fechamento", () => {
+    expect(getRedirect("capitulo-1", "reflexoes-criticas")).toBe("fechamento-conceitual");
+    expect(getNeighbors("capitulo-1", "casos-reais-aplicacoes").next?.section.title).toBe("1.7. Fechamento conceitual");
+  });
+
   it("âncoras antigas encontram o bloco correto", () => {
-    expect(findAnchor("capitulo-1", BLOCOS[1]!)).toEqual({ secao: BLOCOS[1] });
+    expect(findAnchor("capitulo-1", BLOCOS[1] ?? "")).toEqual({ secao: BLOCOS[1] });
     expect(findAnchor("capitulo-1", "capitalismo-de-vigilancia")).toEqual({ secao: BLOCOS[1], hash: "capitalismo-de-vigilancia" });
-    expect(findAnchor("capitulo-1", "ia-em-debate-2")?.secao).toBe(BLOCOS[2]);
+    expect(findAnchor("capitulo-1", "ia-em-debate-2")?.secao).toBe("ia-em-debate");
   });
 
   it("as novas rotas existem no roteador", () => {
@@ -133,8 +157,8 @@ describe("parser e índice de busca", () => {
   it("separa seções (##) e subseções (###), mantendo #### no texto", () => {
     const c = parseChapterMarkdown("---\nslug: x\nnumber: 9\n---\n# T\n\nIntro\n\n## A\n\ntexto a\n\n### B\n\n#### C\n\ntexto c\n");
     expect(c.intro).toBe("Intro");
-    expect(c.sections[0]!.markdown).toBe("texto a");
-    expect(c.sections[0]!.subsections[0]!.markdown).toContain("#### C");
+    expect(c.sections[0]?.markdown).toBe("texto a");
+    expect(c.sections[0]?.subsections[0]?.markdown).toContain("#### C");
   });
 
   it("o índice não contém marcações Markdown", () => {

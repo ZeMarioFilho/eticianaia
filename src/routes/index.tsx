@@ -12,6 +12,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "E-book, aulas, materiais e referências da disciplina Ética e Implicações Sociais da Inteligência Artificial." },
       { property: "og:title", content: "Ética e Implicações Sociais da IA — Portal da Disciplina" },
       { property: "og:description", content: "Compreender a inteligência artificial é também compreender a sociedade que ela transforma." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,

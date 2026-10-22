@@ -1,5 +1,5 @@
 """Converte um capítulo do e-book (PDF exportado do Word) em Markdown.
-Uso: python3 scripts/pdf_to_markdown.py capitulo.pdf saida.md [--indent]
+Uso: python3 scripts/pdf_to_markdown.py capitulo.pdf saida.md [--indent] [--plain-headings]
 (--indent: PDFs cujos parágrafos começam com recuo de primeira linha, ex.: Abertura)   (requer: pip install pymupdf)
 Revise sempre o resultado contra o PDF original."""
 import fitz,glob,sys
@@ -26,6 +26,8 @@ NUM=re.compile(r'^\d+(\.\d+)*\.$')
 FULL=530      # list/heading continuation
 PFULL=543.3   # justified paragraph lines end exactly at the right margin
 INDENT='--indent' in sys.argv  # paragraphs start with a first-line indent (x≈89)
+PLAIN_HEADINGS='--plain-headings' in sys.argv  # revised chapter: short bold headings without numbering
+if PLAIN_HEADINGS: PFULL=544.1  # right margin of the revised PDF export
 items=[]  # flatten lines across pages
 for pi,pg in enumerate(d):
     for L in page_lines(pg):
@@ -67,15 +69,25 @@ for pno,L in items:
     first=s[0]['text'].strip(); size=round(s[0]['size'])
     if skip_book_title and size==24: skip_book_title=False; continue
     prev=blocks[-1] if blocks else None
-    if first=='•' and 'Symbol' in s[0]['font']:
+    if first in ('•', '\uf0b7') and 'Symbol' in s[0]['font']:
         blocks.append({'t':'li','lvl':0,'runs':span_text(s,True),'x1':x1,'ok':True}); continue
     if first=='o' and 'Courier' in s[0]['font']:
         blocks.append({'t':'li','lvl':1,'runs':span_text(s,True),'x1':x1}); continue
-    if NUM.match(first) and len(s)>1:
-        depth=first.count('.')
+    numbered=re.match(r'^(\d+(?:\.\d+)*\.)\s+', s[0]['text'])
+    if (NUM.match(first) and len(s)>1) or numbered:
+        number=numbered.group(1) if numbered else first
+        heading_spans=([dict(s[0], text=s[0]['text'][numbered.end():])]+s[1:]) if numbered else s[1:]
+        depth=number.count('.')
         if size==10 and depth==1 and 'Bold' not in s[0]['font']:
-            blocks.append({'t':'ol','num':first,'runs':span_text(s,True),'x1':x1}); continue
-        blocks.append({'t':'h','num':first,'depth':depth,'runs':span_text(s,True),'x1':x1}); continue
+            blocks.append({'t':'ol','num':number,'runs':span_text(heading_spans),'x1':x1}); continue
+        blocks.append({'t':'h','num':number,'depth':depth,'runs':span_text(heading_spans),'x1':x1}); continue
+    if PLAIN_HEADINGS and first.startswith('Título:'):
+        blocks.append({'t':'p','runs':span_text(s),'x1':x1}); continue
+    if PLAIN_HEADINGS and x0<60 and size==10 and first[0].isupper() and all('Bold' in sp['font'] for sp in s) and len(''.join(sp['text'] for sp in s))<80 and not first.rstrip().endswith(('?', '.', ':')):
+        blocks.append({'t':'h','num':'','depth':4,'runs':span_text(s),'x1':x1}); continue
+    if PLAIN_HEADINGS and x0<60 and first.startswith(('Isso altera profundamente a relação entre seres humanos e tecnologia.', 'Os algoritmos reorganizam padrões aprendidos', 'O conceito de organizações data-driven', 'Os usuários raramente percebem:', 'De fato, existe conveniência nesse modelo.', 'Porque, em uma sociedade capaz de automatizar', 'Durante um dia, observe:')):
+        # Paragraph starts verified against both author-supplied PDFs; some preceding lines are justified to the margin.
+        blocks.append({'t':'p','runs':span_text(s),'x1':x1}); continue
     # continuation or paragraph
     if INDENT and 85<=x0<=95 and size<=12:
         blocks.append({'t':'p','runs':span_text(s),'x1':x1}); continue

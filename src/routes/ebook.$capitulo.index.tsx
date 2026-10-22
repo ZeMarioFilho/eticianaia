@@ -15,6 +15,8 @@ export const Route = createFileRoute("/ebook/$capitulo/")({
       { name: "description", content: `${loaderData?.title ?? "Capítulo"} do e-book da disciplina.` },
       { property: "og:title", content: `${loaderData?.title ?? "Capítulo"} — E-book` },
       { property: "og:description", content: "Capítulo do e-book Ética e Implicações Sociais da IA." },
+      { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   notFoundComponent: () => <p className="px-12 py-16">Capítulo não encontrado.</p>,
@@ -23,7 +25,8 @@ export const Route = createFileRoute("/ebook/$capitulo/")({
 
 function ChapterPage() {
   const { capitulo } = Route.useParams();
-  const c = getChapter(capitulo)!;
+  const c = getChapter(capitulo);
+  if (!c) return null;
   return (
     <article className="reading mx-auto max-w-3xl px-5 py-10 md:px-12">
       {c.isSample && <div className="mb-4"><SampleBadge>Capítulo de exemplo — conteúdo original ainda não integrado</SampleBadge></div>}

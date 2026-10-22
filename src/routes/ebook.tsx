@@ -11,6 +11,8 @@ export const Route = createFileRoute("/ebook")({
       { name: "description", content: "Leia o e-book da disciplina diretamente no navegador, com sumário e busca." },
       { property: "og:title", content: "E-book — Ética e Implicações Sociais da IA" },
       { property: "og:description", content: "Leitor web do e-book com sumário navegável e busca no texto." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: EbookLayout,
