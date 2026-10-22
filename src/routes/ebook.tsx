@@ -1,8 +1,8 @@
 import { createFileRoute, Link, Outlet, useNavigate, useParams } from "@tanstack/react-router";
 import { ChevronDown, Download, ListTree, Search, X } from "lucide-react";
 import { useState } from "react";
-import { chapters, EBOOK_IS_SAMPLE, EBOOK_PDF_KEY } from "@/content/ebook";
-import { MaterialAction, SampleBadge } from "@/components/portal/MaterialAction";
+import { chapters, EBOOK_PDF_KEY } from "@/content/ebook";
+import { MaterialAction } from "@/components/portal/MaterialAction";
 
 export const Route = createFileRoute("/ebook")({
   head: () => ({
@@ -137,9 +137,6 @@ function EbookLayout() {
           </button>
           <Download className="hidden" aria-hidden />
         </div>
-        {EBOOK_IS_SAMPLE && (
-          <div className="px-5 pt-6 md:px-12"><SampleBadge>E-book de exemplo — conteúdo original ainda não integrado</SampleBadge></div>
-        )}
         <Outlet />
       </div>
 

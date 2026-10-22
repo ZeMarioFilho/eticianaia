@@ -1,4 +1,5 @@
 import { chapters } from "./ebook";
+import { markdownToPlain } from "./ebook-parser";
 
 export type SearchHit = {
   chapterSlug: string;
@@ -13,14 +14,14 @@ export const normalize = (s: string) => s.normalize("NFD").replace(/[\u0300-\u03
 
 type Entry = Omit<SearchHit, "snippet"> & { text: string };
 
-function buildIndex(): Entry[] {
+export function buildIndex(list = chapters): Entry[] {
   const out: Entry[] = [];
-  for (const c of chapters) {
-    out.push({ chapterSlug: c.slug, title: c.title, chapterTitle: c.title, text: [c.title, ...c.intro].join(" ") });
+  for (const c of list) {
+    out.push({ chapterSlug: c.slug, title: c.title, chapterTitle: c.title, text: markdownToPlain(`${c.title}\n${c.intro}`) });
     for (const s of c.sections) {
-      out.push({ chapterSlug: c.slug, sectionSlug: s.slug, title: s.title, chapterTitle: c.title, text: [s.title, ...s.paragraphs].join(" ") });
+      out.push({ chapterSlug: c.slug, sectionSlug: s.slug, title: s.title, chapterTitle: c.title, text: markdownToPlain(`${s.title}\n${s.markdown}`) });
       for (const sub of s.subsections) {
-        out.push({ chapterSlug: c.slug, sectionSlug: s.slug, anchor: sub.id, title: sub.title, chapterTitle: c.title, text: [sub.title, ...sub.paragraphs].join(" ") });
+        out.push({ chapterSlug: c.slug, sectionSlug: s.slug, anchor: sub.id, title: sub.title, chapterTitle: c.title, text: markdownToPlain(`${sub.title}\n${sub.markdown}`) });
       }
     }
   }
