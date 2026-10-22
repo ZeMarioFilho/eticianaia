@@ -4,9 +4,9 @@ import { categorias, filterMateriais, materiais } from "@/content/materiais";
 import { MaterialAction, PageHeader } from "@/components/portal/MaterialAction";
 
 export const Route = createFileRoute("/materiais")({
-  validateSearch: (s: Record<string, unknown>) => ({
-    categoria: typeof s.categoria === "string" ? s.categoria : undefined,
-    aula: typeof s.aula === "string" ? s.aula : undefined,
+  validateSearch: (s: Record<string, unknown>): { categoria?: string; aula?: string } => ({
+    ...(typeof s["categoria"] === "string" ? { categoria: s["categoria"] } : {}),
+    ...(typeof s["aula"] === "string" ? { aula: s["aula"] } : {}),
   }),
   head: () => ({
     meta: [
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/materiais")({
   component: MateriaisPage,
 });
 
-function Chip({ active, children, search }: { active: boolean; children: React.ReactNode; search: (p: { categoria?: string; aula?: string }) => { categoria?: string; aula?: string } }) {
+function Chip({ active, children, search }: { active: boolean; children: React.ReactNode; search: (p: { categoria?: string; aula?: string }) => { categoria?: string | undefined; aula?: string | undefined } }) {
   return (
     <Link
       to="/materiais"
@@ -55,7 +55,7 @@ function MateriaisPage() {
         {list.length === 0 ? (
           <div className="mt-10 rounded-md border border-dashed p-10 text-center text-muted-foreground">
             Nenhum material encontrado com esses filtros.{" "}
-            <Link to="/materiais" search={{ categoria: undefined, aula: undefined }} className="font-semibold text-primary hover:underline">Limpar filtros</Link>
+            <Link to="/materiais" search={{}} className="font-semibold text-primary hover:underline">Limpar filtros</Link>
           </div>
         ) : (
           <ul className="mt-10 divide-y border-y">

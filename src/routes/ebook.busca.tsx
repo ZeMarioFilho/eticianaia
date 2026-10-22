@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { normalize, searchEbook } from "@/content/search";
 
 export const Route = createFileRoute("/ebook/busca")({
-  validateSearch: (s: Record<string, unknown>) => ({ q: typeof s.q === "string" ? s.q : "" }),
+  validateSearch: (s: Record<string, unknown>) => ({ q: typeof s["q"] === "string" ? s["q"] : "" }),
   head: () => ({
     meta: [
       { title: "Busca no e-book — Ética e Implicações Sociais da IA" },
@@ -39,7 +39,7 @@ function SearchPage() {
             {hits.map((h, i) => (
               <li key={i} className="rounded-md border p-4">
                 {h.sectionSlug ? (
-                  <Link to="/ebook/$capitulo/$secao" params={{ capitulo: h.chapterSlug, secao: h.sectionSlug }} hash={h.anchor} className="font-semibold text-primary hover:underline">{h.title}</Link>
+                  <Link to="/ebook/$capitulo/$secao" params={{ capitulo: h.chapterSlug, secao: h.sectionSlug }} hash={h.anchor ?? ""} className="font-semibold text-primary hover:underline">{h.title}</Link>
                 ) : (
                   <Link to="/ebook/$capitulo" params={{ capitulo: h.chapterSlug }} className="font-semibold text-primary hover:underline">{h.title}</Link>
                 )}
