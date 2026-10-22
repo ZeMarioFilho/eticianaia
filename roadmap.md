@@ -7,3 +7,8 @@
 - [x] Integrar a estrutura e o texto do PDF revisado, preservando os endereços existentes quando possível.
 - [x] Atualizar testes de numeração, sumário, busca e navegação.
 - [x] Conferir integralmente o texto com o novo PDF e verificar as páginas no navegador.
+
+## Integração do Capítulo 2
+- [x] Substituir o capítulo de exemplo pelo PDF integral, com quatro blocos em páginas próprias.
+- [x] Preservar a numeração e os destaques do documento, conferindo todas as palavras.
+- [x] Atualizar testes e verificar sumário, busca e navegação no leitor.

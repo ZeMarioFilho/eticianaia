@@ -181,7 +181,7 @@ describe("parser e índice de busca", () => {
     expect(searchEbook("Shoshana Zuboff").length).toBeGreaterThanOrEqual(2);
   });
 
-  it("capítulo 2 continua marcado como exemplo", () => {
-    expect(getChapter("capitulo-2")?.isSample).toBe(true);
+  it("capítulo 2 enviado pelo autor substitui o exemplo", () => {
+    expect(getChapter("capitulo-2")?.isSample).toBe(false);
   });
 });

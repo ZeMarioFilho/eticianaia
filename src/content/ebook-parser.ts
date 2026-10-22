@@ -162,6 +162,7 @@ export function parseChapterMarkdown(raw: string): Chapter {
 /** Remove a marcação Markdown, mantendo apenas o texto (para a busca). */
 export function markdownToPlain(md: string): string {
   return md
+    .replace(/<[^>]*>/g, "")
     .replace(/^#{1,6}\s+/gm, "")
     .replace(/^\s*(?:[-*+]|\d+\.)\s+/gm, "")
     .replace(/^>\s?/gm, "")
