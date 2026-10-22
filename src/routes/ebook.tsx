@@ -3,6 +3,8 @@ import { ChevronDown, Download, ListTree, Search, X } from "lucide-react";
 import { useState } from "react";
 import { chapters, EBOOK_PDF_KEY } from "@/content/ebook";
 import { MaterialAction } from "@/components/portal/MaterialAction";
+import { Button } from "@/components/ui/button";
+import { initialClosedChapters } from "@/lib/ebook-navigation";
 
 export const Route = createFileRoute("/ebook")({
   head: () => ({
@@ -46,7 +48,7 @@ function SearchBox({ onDone }: { onDone?: () => void }) {
 
 function Toc({ onNavigate }: { onNavigate?: () => void }) {
   const params = useParams({ strict: false }) as { capitulo?: string; secao?: string };
-  const [closed, setClosed] = useState<Record<string, boolean>>({});
+  const [closed, setClosed] = useState<Record<string, boolean>>(() => initialClosedChapters(chapters));
   return (
     <nav aria-label="Sumário do e-book">
       <ol className="space-y-2">
@@ -55,14 +57,16 @@ function Toc({ onNavigate }: { onNavigate?: () => void }) {
           return (
             <li key={c.slug}>
               <div className="flex items-start gap-1">
-                <button
-                  className="mt-1 rounded p-0.5 text-muted-foreground hover:bg-accent"
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="mt-1 size-5 rounded p-0.5 text-muted-foreground"
                   aria-expanded={isOpen}
                   aria-label={`${isOpen ? "Recolher" : "Expandir"} ${c.title}`}
                   onClick={() => setClosed((s) => ({ ...s, [c.slug]: isOpen }))}
                 >
                   <ChevronDown className={`size-4 transition-transform ${isOpen ? "" : "-rotate-90"}`} />
-                </button>
+                </Button>
                 <Link
                   to="/ebook/$capitulo"
                   params={{ capitulo: c.slug }}
