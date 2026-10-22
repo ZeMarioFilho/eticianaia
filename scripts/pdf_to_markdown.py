@@ -1,0 +1,104 @@
+"""Converte um capítulo do e-book (PDF exportado do Word) em Markdown.
+Uso: python3 scripts/pdf_to_markdown.py capitulo.pdf saida.md   (requer: pip install pymupdf)
+Revise sempre o resultado contra o PDF original."""
+import fitz,glob,sys
+d=fitz.open(sys.argv[1])
+def page_lines(pg):
+    spans=[]
+    for b in pg.get_text('dict')['blocks']:
+        for l in b.get('lines',[]):
+            for s in l['spans']:
+                if s['text'].strip()=='' : continue
+                spans.append(s)
+    spans.sort(key=lambda s:(round(s['bbox'][1]),s['bbox'][0]))
+    lines=[]
+    for s in spans:
+        yc=(s['bbox'][1]+s['bbox'][3])/2
+        for L in lines:
+            if abs(L['y']-yc)<3: L['spans'].append(s); break
+        else: lines.append({'y':yc,'spans':[s]})
+    for L in lines: L['spans'].sort(key=lambda s:s['bbox'][0])
+    lines.sort(key=lambda L:L['y'])
+    return lines
+import re
+NUM=re.compile(r'^\d+(\.\d+)*\.$')
+FULL=530
+items=[]  # flatten lines across pages
+for pi,pg in enumerate(d):
+    for L in page_lines(pg):
+        items.append((pi+1,L))
+
+def span_text(spans, skip_first=False):
+    out=[];prev_bold=None
+    ss=spans[1:] if skip_first else spans
+    for s in ss:
+        t=s['text']
+        b='Bold' in s['font']
+        out.append((b,t))
+    return out
+
+def runs_to_md(runs):
+    # merge consecutive same-bold runs, wrap bold
+    res='';buf=[];cur=None
+    def flush():
+        nonlocal res
+        if not buf: return
+        txt=''.join(buf)
+        if cur:
+            core=txt.strip()
+            if core:
+                lead=txt[:len(txt)-len(txt.lstrip())]; trail=txt[len(txt.rstrip()):]
+                res+=lead+'**'+core+'**'+trail
+            else: res+=txt
+        else: res+=txt
+    for b,t in runs:
+        if b!=cur: flush(); buf.clear(); cur=b
+        buf.append(t)
+    flush()
+    return res
+
+blocks=[]  # dicts: type, runs(list), level, x1
+skip_book_title=True
+for pno,L in items:
+    s=L['spans']; x0=s[0]['bbox'][0]; x1=s[-1]['bbox'][2]
+    first=s[0]['text'].strip(); size=round(s[0]['size'])
+    if skip_book_title and size==24: skip_book_title=False; continue
+    prev=blocks[-1] if blocks else None
+    if first=='•' and 'Symbol' in s[0]['font']:
+        blocks.append({'t':'li','lvl':0,'runs':span_text(s,True),'x1':x1,'ok':True}); continue
+    if first=='o' and 'Courier' in s[0]['font']:
+        blocks.append({'t':'li','lvl':1,'runs':span_text(s,True),'x1':x1}); continue
+    if NUM.match(first) and len(s)>1:
+        depth=first.count('.')
+        if size==10 and depth==1 and 'Bold' not in s[0]['font']:
+            blocks.append({'t':'ol','num':first,'runs':span_text(s,True),'x1':x1}); continue
+        blocks.append({'t':'h','num':first,'depth':depth,'runs':span_text(s,True),'x1':x1}); continue
+    # continuation or paragraph
+    if prev and prev['t'] in('li','ol','h') and x0>=85 :
+        sep='  \n' if prev['t']!='h' and (prev['x1']<FULL or 'Bold' in s[0]['font']) else ' '
+        prev['runs'].append((False,sep)); prev['runs']+=span_text(s); prev['x1']=x1; continue
+    if prev and prev['t']=='p' and prev['x1']>=FULL:
+        prev['runs'].append((False,' ')); prev['runs']+=span_text(s); prev['x1']=x1; continue
+    blocks.append({'t':'p','runs':span_text(s),'x1':x1})
+
+def clean(t): return re.sub(r'[ \t]+',' ',t).replace(' **','** ').strip() if False else re.sub(r'[ \t]+(?!\n)',' ',t).strip()
+out=[];last=None
+for b in blocks:
+    txt=runs_to_md(b['runs'])
+    txt=re.sub(r'\*\*(\s*)\*\*',r'\1',txt)
+    txt='\n'.join(re.sub(r'[ \t]+',' ',l).strip() for l in txt.split('\n'))
+    txt=txt.replace('\n','  \n') if '  \n' not in txt else re.sub(r'(?<! )\n','  \n',txt)
+    if b['t']=='h':
+        txt=txt.replace('**','')
+        hashes='#'*min(b['depth'],6)
+        out.append(('h',f"{hashes} {b['num']} {txt}"))
+    elif b['t']=='li':
+        out.append(('li',('  ' if b['lvl'] else '')+'- '+txt.replace('  \n','  \n    ')))
+    elif b['t']=='ol':
+        out.append(('ol',f"{b['num']} {txt}"))
+    else: out.append(('p',txt))
+md=[]
+for i,(t,txt) in enumerate(out):
+    if md and not (t in('li','ol') and out[i-1][0]==t): md.append('')
+    md.append(txt)
+open(sys.argv[2],'w').write('\n'.join(md)+'\n')
