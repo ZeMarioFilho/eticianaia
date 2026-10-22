@@ -6,7 +6,8 @@ import { filterMateriais, materiais } from "@/content/materiais";
 describe("conteúdo do portal", () => {
   it("busca encontra termo no corpo do texto, ignorando acentos", () => {
     const hits = searchEbook("regulacao");
-    expect(hits.some((h) => h.sectionSlug === "secao-2-1")).toBe(true);
+    // capítulo 2 (exemplo)
+    expect(hits.some((h) => h.chapterSlug === "capitulo-2")).toBe(true);
   });
   it("material sem link fica em preparação", () => {
     expect(getLink("ebook-pdf")).toBeNull();
