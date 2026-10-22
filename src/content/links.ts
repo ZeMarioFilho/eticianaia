@@ -1,0 +1,18 @@
+/**
+ * Configuração central dos endereços dos arquivos.
+ * Substitua `null` pelo endereço real (ou atualize quando um link temporário expirar).
+ * Links `null` exibem "Material em preparação" na interface.
+ */
+export const fileLinks: Record<string, string | null> = {
+  "ebook-pdf": null,
+  "aula-1-slides": null,
+  "aula-1-estudo-caso": null,
+  "aula-1-atividade": null,
+  "aula-1-video": null,
+};
+
+export function getLink(key?: string): string | null {
+  if (!key) return null;
+  const url = fileLinks[key];
+  return url && url.trim() ? url : null;
+}
