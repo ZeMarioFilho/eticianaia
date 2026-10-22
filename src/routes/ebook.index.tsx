@@ -1,13 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { chapters, topics } from "@/content/ebook";
+import { chapters, readingStart } from "@/content/ebook";
 
 export const Route = createFileRoute("/ebook/")({
   component: EbookHome,
 });
 
 function EbookHome() {
-  const first = topics[0];
+  const first = readingStart;
   return (
     <article className="mx-auto max-w-3xl px-5 py-10 md:px-12">
       <h1 className="text-4xl md:text-5xl">E-book</h1>
@@ -17,13 +17,13 @@ function EbookHome() {
           Começar a leitura <ArrowRight className="size-4" />
         </Link>
       )}
-      <h2 className="mt-12 text-2xl">Capítulos</h2>
+      <h2 className="mt-12 text-2xl">Sumário</h2>
       <ol className="mt-4 divide-y border-y">
         {chapters.map((c) => (
           <li key={c.slug}>
             <Link to="/ebook/$capitulo" params={{ capitulo: c.slug }} className="block py-4 hover:text-primary">
               <span className="font-semibold">{c.title}</span>
-              <span className="block text-sm text-muted-foreground">{c.sections.length} seções</span>
+              <span className="block text-sm text-muted-foreground">{c.sections.length} páginas</span>
             </Link>
           </li>
         ))}
