@@ -10,6 +10,8 @@ export const Route = createFileRoute("/ebook/busca")({
       { property: "og:title", content: "Busca no e-book" },
       { property: "og:description", content: "Resultados da busca no texto do e-book." },
       { name: "robots", content: "noindex" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: SearchPage,

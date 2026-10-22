@@ -10,6 +10,8 @@ export const Route = createFileRoute("/referencias")({
       { name: "description", content: "Referências bibliográficas e materiais complementares da disciplina." },
       { property: "og:title", content: "Referências bibliográficas" },
       { property: "og:description", content: "Bibliografia e leituras complementares da disciplina." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ReferenciasPage,

@@ -10,6 +10,8 @@ export const Route = createFileRoute("/aulas/")({
       { name: "description", content: "Aulas da disciplina com conteúdos, slides e estudos de caso." },
       { property: "og:title", content: "Aulas — Ética e Implicações Sociais da IA" },
       { property: "og:description", content: "Conteúdos, slides e estudos de caso de cada aula." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AulasPage,

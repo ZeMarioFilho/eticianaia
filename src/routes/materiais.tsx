@@ -14,6 +14,8 @@ export const Route = createFileRoute("/materiais")({
       { name: "description", content: "E-book, slides, estudos de caso, leituras, atividades e vídeos da disciplina." },
       { property: "og:title", content: "Biblioteca de materiais" },
       { property: "og:description", content: "Consulte e baixe os materiais da disciplina." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: MateriaisPage,

@@ -3,6 +3,16 @@ import { ArrowRight } from "lucide-react";
 import { chapters, readingStart } from "@/content/ebook";
 
 export const Route = createFileRoute("/ebook/")({
+  head: () => ({
+    meta: [
+      { title: "Sumário do e-book — Ética e Implicações Sociais da IA" },
+      { name: "description", content: "Abertura e capítulos do e-book Ética e Implicações Sociais da IA." },
+      { property: "og:title", content: "Sumário do e-book — Ética e Implicações Sociais da IA" },
+      { property: "og:description", content: "Abertura e capítulos do e-book Ética e Implicações Sociais da IA." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: EbookHome,
 });
 

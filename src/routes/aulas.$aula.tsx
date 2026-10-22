@@ -15,6 +15,8 @@ export const Route = createFileRoute("/aulas/$aula")({
       { name: "description", content: loaderData?.description ?? "Aula da disciplina." },
       { property: "og:title", content: loaderData?.title ?? "Aula" },
       { property: "og:description", content: loaderData?.description ?? "Aula da disciplina." },
+      { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   notFoundComponent: () => <p className="mx-auto max-w-6xl px-5 py-16">Aula não encontrada.</p>,
