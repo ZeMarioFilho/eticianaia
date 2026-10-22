@@ -1,5 +1,6 @@
 """Converte um capítulo do e-book (PDF exportado do Word) em Markdown.
-Uso: python3 scripts/pdf_to_markdown.py capitulo.pdf saida.md   (requer: pip install pymupdf)
+Uso: python3 scripts/pdf_to_markdown.py capitulo.pdf saida.md [--indent]
+(--indent: PDFs cujos parágrafos começam com recuo de primeira linha, ex.: Abertura)   (requer: pip install pymupdf)
 Revise sempre o resultado contra o PDF original."""
 import fitz,glob,sys
 d=fitz.open(sys.argv[1])
@@ -22,7 +23,9 @@ def page_lines(pg):
     return lines
 import re
 NUM=re.compile(r'^\d+(\.\d+)*\.$')
-FULL=530
+FULL=530      # list/heading continuation
+PFULL=543.3   # justified paragraph lines end exactly at the right margin
+INDENT='--indent' in sys.argv  # paragraphs start with a first-line indent (x≈89)
 items=[]  # flatten lines across pages
 for pi,pg in enumerate(d):
     for L in page_lines(pg):
@@ -74,10 +77,14 @@ for pno,L in items:
             blocks.append({'t':'ol','num':first,'runs':span_text(s,True),'x1':x1}); continue
         blocks.append({'t':'h','num':first,'depth':depth,'runs':span_text(s,True),'x1':x1}); continue
     # continuation or paragraph
+    if INDENT and 85<=x0<=95 and size<=12:
+        blocks.append({'t':'p','runs':span_text(s),'x1':x1}); continue
+    if INDENT and size>=20:
+        blocks.append({'t':'h','num':'','depth':2,'runs':span_text(s),'x1':x1}); continue
     if prev and prev['t'] in('li','ol','h') and x0>=85 :
         sep='  \n' if prev['t']!='h' and (prev['x1']<FULL or 'Bold' in s[0]['font']) else ' '
         prev['runs'].append((False,sep)); prev['runs']+=span_text(s); prev['x1']=x1; continue
-    if prev and prev['t']=='p' and prev['x1']>=FULL:
+    if prev and prev['t']=='p' and (INDENT or prev['x1']>=PFULL):
         prev['runs'].append((False,' ')); prev['runs']+=span_text(s); prev['x1']=x1; continue
     blocks.append({'t':'p','runs':span_text(s),'x1':x1})
 
@@ -91,7 +98,7 @@ for b in blocks:
     if b['t']=='h':
         txt=txt.replace('**','')
         hashes='#'*min(b['depth'],6)
-        out.append(('h',f"{hashes} {b['num']} {txt}"))
+        out.append(('h',f"{hashes} {b['num']} {txt}".replace('  ',' ')))
     elif b['t']=='li':
         out.append(('li',('  ' if b['lvl'] else '')+'- '+txt.replace('  \n','  \n    ')))
     elif b['t']=='ol':
