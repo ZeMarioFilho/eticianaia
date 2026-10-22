@@ -10,33 +10,148 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EbookRouteImport } from './routes/ebook'
+import { Route as MateriaisRouteImport } from './routes/materiais'
+import { Route as ReferenciasRouteImport } from './routes/referencias'
+import { Route as AulasIndexRouteImport } from './routes/aulas.index'
+import { Route as AulasAulaRouteImport } from './routes/aulas.$aula'
+import { Route as EbookIndexRouteImport } from './routes/ebook.index'
+import { Route as EbookBuscaRouteImport } from './routes/ebook.busca'
+import { Route as EbookCapituloIndexRouteImport } from './routes/ebook.$capitulo.index'
+import { Route as EbookCapituloSecaoRouteImport } from './routes/ebook.$capitulo.$secao'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EbookRoute = EbookRouteImport.update({
+  id: '/ebook',
+  path: '/ebook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MateriaisRoute = MateriaisRouteImport.update({
+  id: '/materiais',
+  path: '/materiais',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReferenciasRoute = ReferenciasRouteImport.update({
+  id: '/referencias',
+  path: '/referencias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AulasIndexRoute = AulasIndexRouteImport.update({
+  id: '/aulas/',
+  path: '/aulas/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AulasAulaRoute = AulasAulaRouteImport.update({
+  id: '/aulas/$aula',
+  path: '/aulas/$aula',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EbookIndexRoute = EbookIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => EbookRoute,
+} as any)
+const EbookBuscaRoute = EbookBuscaRouteImport.update({
+  id: '/busca',
+  path: '/busca',
+  getParentRoute: () => EbookRoute,
+} as any)
+const EbookCapituloIndexRoute = EbookCapituloIndexRouteImport.update({
+  id: '/$capitulo/',
+  path: '/$capitulo/',
+  getParentRoute: () => EbookRoute,
+} as any)
+const EbookCapituloSecaoRoute = EbookCapituloSecaoRouteImport.update({
+  id: '/$capitulo/$secao',
+  path: '/$capitulo/$secao',
+  getParentRoute: () => EbookRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ebook': typeof EbookRouteWithChildren
+  '/materiais': typeof MateriaisRoute
+  '/referencias': typeof ReferenciasRoute
+  '/aulas/$aula': typeof AulasAulaRoute
+  '/ebook/busca': typeof EbookBuscaRoute
+  '/aulas/': typeof AulasIndexRoute
+  '/ebook/': typeof EbookIndexRoute
+  '/ebook/$capitulo/$secao': typeof EbookCapituloSecaoRoute
+  '/ebook/$capitulo/': typeof EbookCapituloIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/materiais': typeof MateriaisRoute
+  '/referencias': typeof ReferenciasRoute
+  '/aulas/$aula': typeof AulasAulaRoute
+  '/ebook/busca': typeof EbookBuscaRoute
+  '/aulas': typeof AulasIndexRoute
+  '/ebook': typeof EbookIndexRoute
+  '/ebook/$capitulo/$secao': typeof EbookCapituloSecaoRoute
+  '/ebook/$capitulo': typeof EbookCapituloIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ebook': typeof EbookRouteWithChildren
+  '/materiais': typeof MateriaisRoute
+  '/referencias': typeof ReferenciasRoute
+  '/aulas/$aula': typeof AulasAulaRoute
+  '/ebook/busca': typeof EbookBuscaRoute
+  '/aulas/': typeof AulasIndexRoute
+  '/ebook/': typeof EbookIndexRoute
+  '/ebook/$capitulo/$secao': typeof EbookCapituloSecaoRoute
+  '/ebook/$capitulo/': typeof EbookCapituloIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/ebook'
+    | '/materiais'
+    | '/referencias'
+    | '/aulas/$aula'
+    | '/ebook/busca'
+    | '/aulas/'
+    | '/ebook/'
+    | '/ebook/$capitulo/$secao'
+    | '/ebook/$capitulo/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/materiais'
+    | '/referencias'
+    | '/aulas/$aula'
+    | '/ebook/busca'
+    | '/aulas'
+    | '/ebook'
+    | '/ebook/$capitulo/$secao'
+    | '/ebook/$capitulo'
+  id:
+    | '__root__'
+    | '/'
+    | '/ebook'
+    | '/materiais'
+    | '/referencias'
+    | '/aulas/$aula'
+    | '/ebook/busca'
+    | '/aulas/'
+    | '/ebook/'
+    | '/ebook/$capitulo/$secao'
+    | '/ebook/$capitulo/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EbookRoute: typeof EbookRouteWithChildren
+  MateriaisRoute: typeof MateriaisRoute
+  ReferenciasRoute: typeof ReferenciasRoute
+  AulasAulaRoute: typeof AulasAulaRoute
+  AulasIndexRoute: typeof AulasIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +163,95 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ebook': {
+      id: '/ebook'
+      path: '/ebook'
+      fullPath: '/ebook'
+      preLoaderRoute: typeof EbookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/materiais': {
+      id: '/materiais'
+      path: '/materiais'
+      fullPath: '/materiais'
+      preLoaderRoute: typeof MateriaisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/referencias': {
+      id: '/referencias'
+      path: '/referencias'
+      fullPath: '/referencias'
+      preLoaderRoute: typeof ReferenciasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aulas/': {
+      id: '/aulas/'
+      path: '/aulas'
+      fullPath: '/aulas/'
+      preLoaderRoute: typeof AulasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aulas/$aula': {
+      id: '/aulas/$aula'
+      path: '/aulas/$aula'
+      fullPath: '/aulas/$aula'
+      preLoaderRoute: typeof AulasAulaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ebook/': {
+      id: '/ebook/'
+      path: '/'
+      fullPath: '/ebook/'
+      preLoaderRoute: typeof EbookIndexRouteImport
+      parentRoute: typeof EbookRoute
+    }
+    '/ebook/busca': {
+      id: '/ebook/busca'
+      path: '/busca'
+      fullPath: '/ebook/busca'
+      preLoaderRoute: typeof EbookBuscaRouteImport
+      parentRoute: typeof EbookRoute
+    }
+    '/ebook/$capitulo/': {
+      id: '/ebook/$capitulo/'
+      path: '/$capitulo'
+      fullPath: '/ebook/$capitulo/'
+      preLoaderRoute: typeof EbookCapituloIndexRouteImport
+      parentRoute: typeof EbookRoute
+    }
+    '/ebook/$capitulo/$secao': {
+      id: '/ebook/$capitulo/$secao'
+      path: '/$capitulo/$secao'
+      fullPath: '/ebook/$capitulo/$secao'
+      preLoaderRoute: typeof EbookCapituloSecaoRouteImport
+      parentRoute: typeof EbookRoute
+    }
   }
 }
 
+interface EbookRouteChildren {
+  EbookBuscaRoute: typeof EbookBuscaRoute
+  EbookIndexRoute: typeof EbookIndexRoute
+  EbookCapituloSecaoRoute: typeof EbookCapituloSecaoRoute
+  EbookCapituloIndexRoute: typeof EbookCapituloIndexRoute
+}
+
+const EbookRouteChildren: EbookRouteChildren = {
+  EbookBuscaRoute: EbookBuscaRoute,
+  EbookIndexRoute: EbookIndexRoute,
+  EbookCapituloSecaoRoute: EbookCapituloSecaoRoute,
+  EbookCapituloIndexRoute: EbookCapituloIndexRoute,
+}
+
+const EbookRouteWithChildren = EbookRoute._addFileChildren(EbookRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EbookRoute: EbookRouteWithChildren,
+  MateriaisRoute: MateriaisRoute,
+  ReferenciasRoute: ReferenciasRoute,
+  AulasAulaRoute: AulasAulaRoute,
+  AulasIndexRoute: AulasIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
