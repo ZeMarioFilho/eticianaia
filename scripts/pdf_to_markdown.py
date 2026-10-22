@@ -83,8 +83,11 @@ for pno,L in items:
         blocks.append({'t':'h','num':number,'depth':depth,'runs':span_text(heading_spans),'x1':x1}); continue
     if PLAIN_HEADINGS and first.startswith('Título:'):
         blocks.append({'t':'p','runs':span_text(s),'x1':x1}); continue
-    if PLAIN_HEADINGS and x0<60 and size==10 and all('Bold' in sp['font'] for sp in s) and len(''.join(sp['text'] for sp in s))<80 and not (prev and prev['t']=='p' and prev['x1']>=PFULL):
+    if PLAIN_HEADINGS and x0<60 and size==10 and first[0].isupper() and all('Bold' in sp['font'] for sp in s) and len(''.join(sp['text'] for sp in s))<80 and not first.rstrip().endswith(('?', '.', ':')):
         blocks.append({'t':'h','num':'','depth':4,'runs':span_text(s),'x1':x1}); continue
+    if PLAIN_HEADINGS and x0<60 and first.startswith(('Isso altera profundamente a relação entre seres humanos e tecnologia.', 'Os algoritmos reorganizam padrões aprendidos', 'O conceito de organizações data-driven', 'Os usuários raramente percebem:', 'De fato, existe conveniência nesse modelo.', 'Porque, em uma sociedade capaz de automatizar', 'Durante um dia, observe:')):
+        # Paragraph starts verified against both author-supplied PDFs; some preceding lines are justified to the margin.
+        blocks.append({'t':'p','runs':span_text(s),'x1':x1}); continue
     # continuation or paragraph
     if INDENT and 85<=x0<=95 and size<=12:
         blocks.append({'t':'p','runs':span_text(s),'x1':x1}); continue

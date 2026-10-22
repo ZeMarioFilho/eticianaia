@@ -11,7 +11,7 @@ import { buildIndex, searchEbook } from "@/content/search";
 const cap1 = getChapter("capitulo-1");
 const abertura = getChapter("abertura");
 if (!cap1 || !abertura) throw new Error("Capítulos obrigatórios ausentes");
-const wordsOf = (c: typeof cap1) =>
+const wordsOf = (c: NonNullable<typeof cap1>) =>
   markdownToPlain(c.sections.flatMap((s) => [s.title, s.markdown, ...s.subsections.flatMap((x) => [x.title, x.markdown])]).join(" ")).split(" ").length;
 
 const BLOCOS = [
