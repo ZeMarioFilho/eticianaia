@@ -1,13 +1,18 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect, useNavigate } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { getChapter, getNeighbors, getSection } from "@/content/ebook";
+import { findAnchor, getChapter, getNeighbors, getRedirect, getSection } from "@/content/ebook";
 import { Markdown } from "@/components/portal/Markdown";
 import { SampleBadge } from "@/components/portal/MaterialAction";
 
 export const Route = createFileRoute("/ebook/$capitulo/$secao")({
   loader: ({ params }) => {
     const s = getSection(params.capitulo, params.secao);
-    if (!s) throw notFound();
+    if (!s) {
+      const to = getRedirect(params.capitulo, params.secao);
+      if (to) throw redirect({ to: "/ebook/$capitulo/$secao", params: { capitulo: params.capitulo, secao: to }, statusCode: 301 });
+      throw notFound();
+    }
     return { title: s.title };
   },
   head: ({ loaderData }) => ({
@@ -28,18 +33,29 @@ function SectionPage() {
   const c = getChapter(capitulo)!;
   const s = getSection(capitulo, secao)!;
   const { prev, next } = getNeighbors(capitulo, secao);
+  const navigate = useNavigate();
+  // Links antigos com âncora (#...) que agora estão em outra página do capítulo.
+  useEffect(() => {
+    const hash = decodeURIComponent(window.location.hash.slice(1));
+    if (!hash || document.getElementById(hash)) return;
+    const target = findAnchor(capitulo, hash);
+    if (target && target.secao !== secao) {
+      navigate({ to: "/ebook/$capitulo/$secao", params: { capitulo, secao: target.secao }, hash: target.hash ?? "", replace: true });
+    }
+  }, [capitulo, secao, navigate]);
   return (
     <article className="mx-auto max-w-3xl px-5 py-10 md:px-12">
       {c.isSample && <div className="mb-4"><SampleBadge>Capítulo de exemplo — conteúdo original ainda não integrado</SampleBadge></div>}
       <Link to="/ebook/$capitulo" params={{ capitulo: c.slug }} className="text-sm font-semibold uppercase tracking-widest text-primary hover:underline">
         {c.title}
       </Link>
-      <div className="reading">
+      {s.group && <p className="mt-1 text-sm text-muted-foreground">{s.group}</p>}
+      <div className={s.centered ? "reading text-center" : "reading"}>
         <h1 className="mt-2 text-4xl leading-tight">{s.title}</h1>
         {s.markdown && <Markdown>{s.markdown}</Markdown>}
         {s.subsections.map((sub) => (
           <section key={sub.id} id={sub.id} className="scroll-mt-24">
-            <h2>{sub.title}</h2>
+            {sub.major ? <h2 className="!mt-16 border-t pt-10 !text-4xl leading-tight">{sub.title}</h2> : <h2>{sub.title}</h2>}
             {sub.markdown && <Markdown>{sub.markdown}</Markdown>}
           </section>
         ))}

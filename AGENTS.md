@@ -12,5 +12,5 @@
 ## Project rules
 - All portal content (e-book, aulas, materiais, referências) lives in `src/content/`; UI reads from it — add content there, never hardcode in routes.
 - File URLs live only in `src/content/links.ts`; a null link renders "Material em preparação" (never fake download links).
-- E-book chapters are Markdown files in `src/content/ebook/*.md` (frontmatter: slug, number, title, sample); `#` chapter, `##` page/section, `###` TOC subsection, `####`+ inline. Parsed by `src/content/ebook-parser.ts` — keep text verbatim from the source PDF.
-- `scripts/pdf_to_markdown.py` converts a chapter PDF to that Markdown format; always diff the output words against the PDF before committing.
+- E-book chapters are Markdown files in `src/content/ebook/*.md` (frontmatter: slug, number, title, sample, optional kind: front, start, centered, pages); `##` = page, `###` = TOC anchor; `pages:` lists `###` numbers that become own pages (their `##` becomes a TOC group, old slug redirects). Parsed by `src/content/ebook-parser.ts` — structure goes in frontmatter, text stays verbatim from the source PDF.
+- `scripts/pdf_to_markdown.py` (`--indent` for first-line-indented PDFs) converts a chapter PDF to that Markdown format; always diff the output words against the PDF before committing.

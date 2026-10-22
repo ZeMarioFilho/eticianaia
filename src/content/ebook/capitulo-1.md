@@ -3,6 +3,7 @@ slug: capitulo-1
 number: 1
 title: "Capítulo 1 - IA, Sociedade e Poder Algorítmico"
 sample: false
+pages: 1.4.1., 1.4.2., 1.4.5., 1.4.6.
 source: "E-Book - Ética e Implicações Sociais de IA - Capítulo 01.pdf"
 ---
 
@@ -584,7 +585,9 @@ Título: “As plataformas digitais mostram conteúdos relevantes ou aprendem co
 
 A popularização recente da Inteligência Artificial generativa representa uma das transformações tecnológicas mais significativas da sociedade contemporânea. Ferramentas capazes de produzir textos, imagens, vídeos, códigos, músicas e respostas complexas passaram rapidamente a integrar ambientes acadêmicos, profissionais e cotidianos.
 
-Diferentemente de sistemas tradicionais focados apenas em classificação, previsão ou automação operacional, a IA generativa atua produzindo novos conteúdos a partir de padrões aprendidos durante treinamento algorítmico. Isso altera profundamente a relação entre seres humanos e tecnologia.
+Diferentemente de sistemas tradicionais focados apenas em classificação, previsão ou automação operacional, a IA generativa atua produzindo novos conteúdos a partir de padrões aprendidos durante treinamento algorítmico.
+
+Isso altera profundamente a relação entre seres humanos e tecnologia.
 
 Pela primeira vez em larga escala, sistemas computacionais começam a participar diretamente de atividades historicamente associadas à criatividade, produção intelectual e elaboração de conhecimento.
 
@@ -868,7 +871,9 @@ Nesse contexto, a relação entre criatividade humana e Inteligência Artificial
 
 Os sistemas generativos não “criam” da mesma maneira que seres humanos. Eles funcionam identificando padrões em enormes volumes de dados previamente existentes e recombinando essas informações de maneira probabilística.
 
-Por essa razão, muitos pesquisadores descrevem a IA generativa como uma forma de criatividade recombinativa. Os algoritmos reorganizam padrões aprendidos durante treinamento para produzir novos conteúdos estatisticamente coerentes. Isso permite gerar:
+Por essa razão, muitos pesquisadores descrevem a IA generativa como uma forma de criatividade recombinativa.
+
+Os algoritmos reorganizam padrões aprendidos durante treinamento para produzir novos conteúdos estatisticamente coerentes. Isso permite gerar:
 
 - textos;
 - imagens;
@@ -954,7 +959,9 @@ Título: “A IA amplia inteligência humana ou reduz esforço intelectual?”
 
 A Inteligência Artificial deixou de ocupar apenas funções experimentais ou operacionais dentro das organizações. Gradualmente, sistemas inteligentes passaram a integrar processos centrais de tomada de decisão em empresas, governos, instituições financeiras, plataformas digitais e serviços públicos.
 
-Nesse contexto, organizações contemporâneas tornam-se progressivamente orientadas por dados e algoritmos. O conceito de organizações data-driven refere-se justamente a instituições que utilizam grandes volumes de dados para:
+Nesse contexto, organizações contemporâneas tornam-se progressivamente orientadas por dados e algoritmos.
+
+O conceito de organizações data-driven refere-se justamente a instituições que utilizam grandes volumes de dados para:
 
 - orientar estratégias;
 - automatizar processos;
@@ -1061,7 +1068,9 @@ Esse processo amplia o chamado poder algorítmico.
 
 O poder algorítmico pode ser compreendido como a capacidade de sistemas automatizados influenciarem comportamentos, decisões e dinâmicas sociais por meio da organização invisível de informações e experiências digitais.
 
-Diferentemente de formas tradicionais de poder, os algoritmos frequentemente operam de maneira silenciosa. Os usuários raramente percebem:
+Diferentemente de formas tradicionais de poder, os algoritmos frequentemente operam de maneira silenciosa.
+
+Os usuários raramente percebem:
 
 - quais critérios organizam os conteúdos;
 - quais interesses influenciam recomendações;
@@ -1125,7 +1134,9 @@ Por isso, compreender os impactos da Inteligência Artificial exige reconhecer q
 
 ### 1.2.1. IA EM DEBATE #1 - Título: “As plataformas digitais mostram conteúdos relevantes ou aprendem continuamente a capturar atenção humana?”
 
-As plataformas digitais costumam apresentar a personalização algorítmica como um mecanismo voltado para melhorar a experiência dos usuários. Recomendações de filmes, músicas, notícias, produtos e conteúdos aparecem como soluções práticas para facilitar acesso à informação e tornar ambientes digitais mais eficientes. De fato, existe conveniência nesse modelo.
+As plataformas digitais costumam apresentar a personalização algorítmica como um mecanismo voltado para melhorar a experiência dos usuários. Recomendações de filmes, músicas, notícias, produtos e conteúdos aparecem como soluções práticas para facilitar acesso à informação e tornar ambientes digitais mais eficientes.
+
+De fato, existe conveniência nesse modelo.
 
 Os algoritmos conseguem reduzir excesso de informação, personalizar experiências e oferecer conteúdos potencialmente mais relevantes para cada indivíduo. Em uma sociedade marcada por enorme volume de dados e estímulos digitais, sistemas de recomendação ajudam usuários a navegar em ambientes cada vez mais complexos.
 
@@ -1256,7 +1267,9 @@ A IA pode:
 
 O impacto depende da forma como indivíduos, instituições e sociedade escolhem utilizar essas ferramentas.
 
-Talvez a principal transformação provocada pela IA generativa não esteja apenas na velocidade de produção de respostas, mas na mudança da própria relação humana com conhecimento, aprendizagem e esforço intelectual. Porque, em uma sociedade capaz de automatizar parte crescente da produção cognitiva, o verdadeiro diferencial humano talvez deixe de ser apenas produzir respostas e passe a envolver:
+Talvez a principal transformação provocada pela IA generativa não esteja apenas na velocidade de produção de respostas, mas na mudança da própria relação humana com conhecimento, aprendizagem e esforço intelectual.
+
+Porque, em uma sociedade capaz de automatizar parte crescente da produção cognitiva, o verdadeiro diferencial humano talvez deixe de ser apenas produzir respostas e passe a envolver:
 
 - interpretação crítica;
 - julgamento;
@@ -1742,7 +1755,9 @@ No próximo capítulo, avançaremos para uma das questões mais importantes rela
 
 #### 1.7.1.1. Atividade 1 — Observando algoritmos no cotidiano
 
-Escolha uma plataforma digital que você utiliza frequentemente (Instagram, TikTok, YouTube, Spotify ou outra). Durante um dia, observe:
+Escolha uma plataforma digital que você utiliza frequentemente (Instagram, TikTok, YouTube, Spotify ou outra).
+
+Durante um dia, observe:
 
 - quais conteúdos aparecem com maior frequência;
 - quais anúncios são exibidos;
