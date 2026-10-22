@@ -27,6 +27,7 @@ FULL=530      # list/heading continuation
 PFULL=543.3   # justified paragraph lines end exactly at the right margin
 INDENT='--indent' in sys.argv  # paragraphs start with a first-line indent (x≈89)
 PLAIN_HEADINGS='--plain-headings' in sys.argv  # revised chapter: short bold headings without numbering
+if PLAIN_HEADINGS: PFULL=544.1  # right margin of the revised PDF export
 items=[]  # flatten lines across pages
 for pi,pg in enumerate(d):
     for L in page_lines(pg):
