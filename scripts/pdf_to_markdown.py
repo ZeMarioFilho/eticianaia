@@ -84,7 +84,7 @@ blocks=[]  # dicts: type, runs(list), level, x1
 skip_book_title=True
 for pno,L in items:
     s=L['spans']; x0=s[0]['bbox'][0]; x1=s[-1]['bbox'][2]
-    first=s[0]['text'].strip(); size=round(s[0]['size'])
+    first=re.sub(r'<[^>]+>', '', s[0]['text']).strip(); size=round(s[0]['size'])
     if skip_book_title and size==24: skip_book_title=False; continue
     prev=blocks[-1] if blocks else None
     if first in ('•', '\uf0b7') and 'Symbol' in s[0]['font']:
