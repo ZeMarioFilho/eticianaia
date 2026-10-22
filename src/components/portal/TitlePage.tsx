@@ -15,9 +15,9 @@ export function TitlePage({ section }: { section: Section }) {
           <div className="title-page-imprint"><span>{data.year}</span><span>{data.place}</span></div>
         </div>
       </div>
-      <figure className="title-page-stage" aria-label="Capa original do e-book em perspectiva">
+      <figure className="title-page-stage" aria-label="Capa do e-book em destaque">
         <div className="title-page-book">
-          <img src={data.coverUrl} alt="Capa original do e-book A Inteligência Invisível, de José Mário Souza" width={753} height={1079} fetchPriority="high" />
+          <img src={data.coverUrl} alt="Capa do e-book A Inteligência Invisível, de José Mário Souza" width={data.coverWidth} height={data.coverHeight} fetchPriority="high" />
         </div>
       </figure>
     </div>
