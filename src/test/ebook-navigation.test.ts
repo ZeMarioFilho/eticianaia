@@ -8,7 +8,7 @@ describe("E-book entry and initial chapter state", () => {
     const closed = initialClosedChapters(chapters);
     expect(closed["capitulo-1"]).toBe(true);
     expect(closed["capitulo-2"]).toBe(true);
-    expect(closed.abertura).toBe(false);
+    expect(closed["abertura"]).toBe(false);
     expect(chapters.filter((chapter) => !chapter.isFront).every((chapter) => closed[chapter.slug])).toBe(true);
   });
 
