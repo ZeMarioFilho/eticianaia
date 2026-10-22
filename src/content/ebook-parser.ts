@@ -1,17 +1,34 @@
 /**
  * Converte o Markdown de um capítulo na estrutura usada pelo leitor.
- * Convenção: `#` título do capítulo, `##` seção (uma página), `###` subseção (âncora no sumário).
- * Níveis `####` ou mais ficam dentro do texto da subseção.
+ *
+ * Convenção:
+ * - `#` título do capítulo (opcional; o título vem do cabeçalho do arquivo);
+ * - `##` seção = uma página; `###` subseção = âncora no sumário; `####`+ dentro do texto.
+ * - Cabeçalho `pages: 1.4.1., 1.4.2.` → os `###` com essas numerações viram páginas próprias.
+ *   O `##` que os contém vira apenas agrupador no sumário (sem página); os demais `###`
+ *   do grupo ficam no fim da página anterior (destaque "major") e os `####` viram âncoras.
+ * - `kind: front` marca a seção de abertura (sem número de capítulo).
  */
-export type Subsection = { id: string; title: string; markdown: string };
-export type Section = { slug: string; title: string; markdown: string; subsections: Subsection[] };
+export type Subsection = { id: string; title: string; markdown: string; major?: boolean };
+export type Section = {
+  slug: string;
+  title: string;
+  markdown: string;
+  subsections: Subsection[];
+  group?: string;
+  centered?: boolean;
+};
 export type Chapter = {
   slug: string;
   number: number;
   title: string;
   isSample: boolean;
+  isFront: boolean;
+  startSlug?: string;
   intro: string;
   sections: Section[];
+  /** Endereços antigos de seção → novo endereço. */
+  redirects: Record<string, string>;
 };
 
 export function slugify(text: string): string {
@@ -38,8 +55,12 @@ function parseFrontmatter(raw: string): { meta: Record<string, string>; body: st
   return { meta, body: raw.slice(m[0].length) };
 }
 
+const list = (v?: string) => (v ? v.split(",").map((x) => x.trim()).filter(Boolean) : []);
+
 export function parseChapterMarkdown(raw: string): Chapter {
   const { meta, body } = parseFrontmatter(raw);
+  const pageStarts = new Set(list(meta["pages"]));
+  const centered = new Set(list(meta["centered"]));
   const used = new Set<string>();
   const unique = (base: string) => {
     let s = base || "secao";
@@ -52,7 +73,10 @@ export function parseChapterMarkdown(raw: string): Chapter {
   let title = meta["title"] ?? "";
   const intro: string[] = [];
   const sections: Section[] = [];
+  const redirects: Record<string, string> = {};
   let sec: Section | undefined;
+  let secIsPage = false; // página criada a partir de um `###` listado em `pages`
+  let group: { title: string; slug: string; first: boolean } | undefined;
   let sub: Subsection | undefined;
   const buf: string[] = [];
   const flush = () => {
@@ -64,28 +88,56 @@ export function parseChapterMarkdown(raw: string): Chapter {
   };
 
   for (const line of body.split(/\r?\n/)) {
-    const h = line.match(/^(#{1,3})\s+(.*)$/);
-    if (h) {
-      const level = h[1]!.length;
-      const text = h[2]!.trim();
-      flush();
-      if (level === 1) {
-        if (!meta["title"]) title = text;
-        sec = undefined;
+    const h = line.match(/^(#{1,4})\s+(.*)$/);
+    const level = h ? h[1]!.length : 0;
+    const text = h ? h[2]!.trim() : "";
+    if (!h || (level === 4 && !secIsPage)) {
+      buf.push(line);
+      continue;
+    }
+    flush();
+    if (level === 1) {
+      if (!meta["title"]) title = text;
+      sec = undefined;
+      sub = undefined;
+      group = undefined;
+      secIsPage = false;
+    } else if (level === 2) {
+      sub = undefined;
+      group = undefined;
+      secIsPage = false;
+      const slug = unique(slugify(text));
+      sec = { slug, title: text, markdown: "", subsections: [], ...(centered.has(slug) ? { centered: true } : {}) };
+      sections.push(sec);
+    } else if (level === 3) {
+      const num = text.split(/\s+/)[0] ?? "";
+      if (pageStarts.has(num)) {
+        if (sec && !secIsPage) {
+          // o `##` atual vira agrupador
+          if (sec.markdown || sec.subsections.length) {
+            throw new Error(`"${sec.title}" tem conteúdo próprio e não pode virar agrupador`);
+          }
+          sections.splice(sections.indexOf(sec), 1);
+          group = { title: sec.title, slug: sec.slug, first: true };
+        }
         sub = undefined;
-      } else if (level === 2) {
-        sub = undefined;
-        sec = { slug: unique(slugify(text)), title: text, markdown: "", subsections: [] };
+        secIsPage = true;
+        sec = { slug: unique(slugify(text)), title: text, markdown: "", subsections: [], ...(group ? { group: group.title } : {}) };
+        if (group?.first) {
+          redirects[group.slug] = sec.slug;
+          group.first = false;
+        }
         sections.push(sec);
       } else if (sec) {
-        sub = { id: unique(slugify(text)), title: text, markdown: "" };
+        sub = { id: unique(slugify(text)), title: text, markdown: "", ...(secIsPage ? { major: true } : {}) };
         sec.subsections.push(sub);
       } else {
         buf.push(line);
       }
-      continue;
+    } else if (sec) {
+      sub = { id: unique(slugify(text)), title: text, markdown: "" };
+      sec.subsections.push(sub);
     }
-    buf.push(line);
   }
   flush();
 
@@ -94,8 +146,11 @@ export function parseChapterMarkdown(raw: string): Chapter {
     number: Number(meta["number"] ?? 0),
     title,
     isSample: meta["sample"] === "true",
+    isFront: meta["kind"] === "front",
+    ...(meta["start"] ? { startSlug: meta["start"] } : {}),
     intro: intro.join("\n\n"),
     sections,
+    redirects,
   };
 }
 
