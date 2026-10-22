@@ -80,7 +80,9 @@ for pno,L in items:
         if size==10 and depth==1 and 'Bold' not in s[0]['font']:
             blocks.append({'t':'ol','num':number,'runs':span_text(heading_spans),'x1':x1}); continue
         blocks.append({'t':'h','num':number,'depth':depth,'runs':span_text(heading_spans),'x1':x1}); continue
-    if PLAIN_HEADINGS and x0<60 and size==10 and all('Bold' in sp['font'] for sp in s) and len(''.join(sp['text'] for sp in s))<80:
+    if PLAIN_HEADINGS and first.startswith('Título:'):
+        blocks.append({'t':'p','runs':span_text(s),'x1':x1}); continue
+    if PLAIN_HEADINGS and x0<60 and size==10 and all('Bold' in sp['font'] for sp in s) and len(''.join(sp['text'] for sp in s))<80 and not (prev and prev['t']=='p' and prev['x1']>=PFULL):
         blocks.append({'t':'h','num':'','depth':4,'runs':span_text(s),'x1':x1}); continue
     # continuation or paragraph
     if INDENT and 85<=x0<=95 and size<=12:

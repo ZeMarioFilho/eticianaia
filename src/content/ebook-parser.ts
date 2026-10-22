@@ -47,7 +47,7 @@ function parseFrontmatter(raw: string): { meta: Record<string, string>; body: st
   const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
   if (!m) return { meta: {}, body: raw };
   const meta: Record<string, string> = {};
-  for (const line of m[1]!.split(/\r?\n/)) {
+  for (const line of (m[1] ?? "").split(/\r?\n/)) {
     const i = line.indexOf(":");
     if (i < 0) continue;
     meta[line.slice(0, i).trim()] = line.slice(i + 1).trim().replace(/^"(.*)"$/, "$1");
@@ -73,7 +73,12 @@ export function parseChapterMarkdown(raw: string): Chapter {
   let title = meta["title"] ?? "";
   const intro: string[] = [];
   const sections: Section[] = [];
-  const redirects: Record<string, string> = {};
+  const redirects: Record<string, string> = Object.fromEntries(
+    list(meta["redirects"]).flatMap((entry) => {
+      const [from, to] = entry.split("=").map((value) => value.trim());
+      return from && to ? [[from, to]] : [];
+    }),
+  );
   let sec: Section | undefined;
   let secIsPage = false; // página criada a partir de um `###` listado em `pages`
   let group: { title: string; slug: string; first: boolean } | undefined;
@@ -89,8 +94,8 @@ export function parseChapterMarkdown(raw: string): Chapter {
 
   for (const line of body.split(/\r?\n/)) {
     const h = line.match(/^(#{1,4})\s+(.*)$/);
-    const level = h ? h[1]!.length : 0;
-    const text = h ? h[2]!.trim() : "";
+    const level = h?.[1]?.length ?? 0;
+    const text = h?.[2]?.trim() ?? "";
     if (!h || (level === 4 && !secIsPage)) {
       buf.push(line);
       continue;
