@@ -4,7 +4,7 @@ import { categorias, filterMateriais, materiais } from "@/content/materiais";
 import { MaterialAction, PageHeader } from "@/components/portal/MaterialAction";
 
 export const Route = createFileRoute("/materiais")({
-  validateSearch: (s: Record<string, unknown>): { categoria?: string; aula?: string } => ({
+  validateSearch: (s: Record<string, unknown>): { categoria?: string | undefined; aula?: string | undefined } => ({
     ...(typeof s["categoria"] === "string" ? { categoria: s["categoria"] } : {}),
     ...(typeof s["aula"] === "string" ? { aula: s["aula"] } : {}),
   }),
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/materiais")({
   component: MateriaisPage,
 });
 
-function Chip({ active, children, search }: { active: boolean; children: React.ReactNode; search: (p: { categoria?: string; aula?: string }) => { categoria?: string | undefined; aula?: string | undefined } }) {
+function Chip({ active, children, search }: { active: boolean; children: React.ReactNode; search: (p: { categoria?: string | undefined; aula?: string | undefined }) => { categoria?: string | undefined; aula?: string | undefined } }) {
   return (
     <Link
       to="/materiais"

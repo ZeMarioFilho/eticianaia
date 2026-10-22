@@ -22,7 +22,7 @@ export const materiais: Material[] = [
   { id: "aula-1-video", title: "[Exemplo] Vídeo da Aula 1", description: "Vídeo utilizado durante a aula.", category: "Vídeos", aula: "aula-1", related: "Aula 1", linkKey: "aula-1-video", date: "2026-10-09", external: true },
 ];
 
-export function filterMateriais(list: Material[], f: { categoria?: string; aula?: string }) {
+export function filterMateriais(list: Material[], f: { categoria?: string | undefined; aula?: string | undefined }) {
   return list.filter((m) => (!f.categoria || m.category === f.categoria) && (!f.aula || m.aula === f.aula));
 }
 
