@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Reader entry and initial TOC state are centralized in `src/lib/ebook-navigation.ts`; keep `/ebook` as a permanent redirect so existing published links remain usable.
 - All portal content (e-book, aulas, materiais, referências) lives in `src/content/`; UI reads from it — add content there, never hardcode in routes.
 - File URLs live only in `src/content/links.ts`; a null link renders "Material em preparação" (never fake download links).
 - E-book chapters are Markdown files in `src/content/ebook/*.md` (frontmatter: slug, number, title, sample, optional kind: front, start, centered, pages); `##` = page, `###` = TOC anchor; `pages:` lists `###` numbers that become own pages (their `##` becomes a TOC group, old slug redirects). Parsed by `src/content/ebook-parser.ts` — structure goes in frontmatter, text stays verbatim from the source PDF.
