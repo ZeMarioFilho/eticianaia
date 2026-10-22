@@ -61,6 +61,10 @@
   --navy-foreground: oklch(0.97 0.01 290);
   --lavender: oklch(0.82 0.08 295);
   --highlight: oklch(0.9 0.09 300);
+  --editorial-highlight-magenta: oklch(0.86 0.16 328);
+  --editorial-highlight-yellow: oklch(0.96 0.16 105);
+  --editorial-highlight-cyan: oklch(0.94 0.11 190);
+  --editorial-highlight-green: oklch(0.92 0.16 145);
   --editorial-paper: oklch(0.975 0.009 85);
   --editorial-ink: oklch(0.27 0.045 255);
   --editorial-muted: oklch(0.49 0.025 255);
@@ -102,6 +106,10 @@
   & li { margin-top: 0.25em; }
   & li > p { margin-top: 0; }
   & strong { font-weight: 700; }
+  & mark[data-tone="magenta"] { background: var(--editorial-highlight-magenta); }
+  & mark[data-tone="yellow"] { background: var(--editorial-highlight-yellow); }
+  & mark[data-tone="cyan"] { background: var(--editorial-highlight-cyan); }
+  & mark[data-tone="green"] { background: var(--editorial-highlight-green); }
   & table { width: 100%; border-collapse: collapse; margin-top: 1em; font-size: 1rem; }
   & th, & td { border: 1px solid var(--color-border); padding: 0.4em 0.6em; text-align: left; }
   & blockquote { border-left: 3px solid var(--color-lavender); padding-left: 1em; color: var(--color-muted-foreground); }

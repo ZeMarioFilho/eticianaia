@@ -4,12 +4,29 @@ Uso: python3 scripts/pdf_to_markdown.py capitulo.pdf saida.md [--indent] [--plai
 Revise sempre o resultado contra o PDF original."""
 import fitz,glob,sys
 d=fitz.open(sys.argv[1])
+SOURCE_HIGHLIGHTS='--source-highlights' in sys.argv
+CHAPTER_TWO='--chapter-two' in sys.argv
 def page_lines(pg):
     spans=[]
+    highlights=[(x['rect'], { (1.,0.,1.):'magenta', (1.,1.,0.):'yellow', (0.,1.,1.):'cyan', (0.,1.,0.):'green' }.get(tuple(x['fill'] or ()))) for x in pg.get_drawings() if x['type']=='f'] if SOURCE_HIGHLIGHTS else []
+    char_spans=[s for b in pg.get_text('rawdict')['blocks'] for l in b.get('lines',[]) for s in l['spans']] if SOURCE_HIGHLIGHTS else []
     for b in pg.get_text('dict')['blocks']:
         for l in b.get('lines',[]):
             for s in l['spans']:
                 if s['text'].strip()=='' : continue
+                if SOURCE_HIGHLIGHTS:
+                    raw=next((r for r in char_spans if r['bbox']==s['bbox']), None)
+                    if raw:
+                        parts=[]; tone=None; text=''
+                        for ch in raw['chars']:
+                            box=fitz.Rect(ch['bbox']); point=( (box.x0+box.x1)/2, (box.y0+box.y1)/2 )
+                            next_tone=next((t for rect,t in highlights if t and rect.contains(point)), None)
+                            if next_tone!=tone:
+                                if text: parts.append(f'<mark data-tone="{tone}">{text}</mark>' if tone else text)
+                                text=''; tone=next_tone
+                            text+=ch['c']
+                        if text: parts.append(f'<mark data-tone="{tone}">{text}</mark>' if tone else text)
+                        s=dict(s,text=''.join(parts))
                 spans.append(s)
     spans.sort(key=lambda s:(round(s['bbox'][1]),s['bbox'][0]))
     lines=[]
@@ -28,6 +45,7 @@ PFULL=543.3   # justified paragraph lines end exactly at the right margin
 INDENT='--indent' in sys.argv  # paragraphs start with a first-line indent (x≈89)
 PLAIN_HEADINGS='--plain-headings' in sys.argv  # revised chapter: short bold headings without numbering
 if PLAIN_HEADINGS: PFULL=544.1  # right margin of the revised PDF export
+if CHAPTER_TWO: PFULL=530  # compact paragraphs in the author's Chapter 2 export
 items=[]  # flatten lines across pages
 for pi,pg in enumerate(d):
     for L in page_lines(pg):
@@ -83,8 +101,9 @@ for pno,L in items:
         blocks.append({'t':'h','num':number,'depth':depth,'runs':span_text(heading_spans),'x1':x1}); continue
     if PLAIN_HEADINGS and first.startswith('Título:'):
         blocks.append({'t':'p','runs':span_text(s),'x1':x1}); continue
-    if PLAIN_HEADINGS and x0<60 and size==10 and first[0].isupper() and all('Bold' in sp['font'] for sp in s) and len(''.join(sp['text'] for sp in s))<80 and not first.rstrip().endswith(('?', '.', ':')):
-        blocks.append({'t':'h','num':'','depth':4,'runs':span_text(s),'x1':x1}); continue
+    if PLAIN_HEADINGS and x0<60 and size==10 and first[0].isupper() and all('Bold' in sp['font'] for sp in s) and len(''.join(sp['text'] for sp in s))<80 and (not first.rstrip().endswith(('?', '.', ':')) or (CHAPTER_TWO and first.strip()=='O que é fairness?')):
+        depth=4 if not CHAPTER_TWO or not any(b['t']=='h' and b['num']=='1.5.' for b in blocks) else 3
+        blocks.append({'t':'h','num':'','depth':depth,'runs':span_text(s),'x1':x1}); continue
     if PLAIN_HEADINGS and x0<60 and first.startswith(('Isso altera profundamente a relação entre seres humanos e tecnologia.', 'Os algoritmos reorganizam padrões aprendidos', 'O conceito de organizações data-driven', 'Os usuários raramente percebem:', 'De fato, existe conveniência nesse modelo.', 'Porque, em uma sociedade capaz de automatizar', 'Durante um dia, observe:')):
         # Paragraph starts verified against both author-supplied PDFs; some preceding lines are justified to the margin.
         blocks.append({'t':'p','runs':span_text(s),'x1':x1}); continue
