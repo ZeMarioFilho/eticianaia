@@ -27,7 +27,7 @@ function ChapterPage() {
   return (
     <article className="reading mx-auto max-w-3xl px-5 py-10 md:px-12">
       {c.isSample && <div className="mb-4"><SampleBadge>Capítulo de exemplo — conteúdo original ainda não integrado</SampleBadge></div>}
-      <p className="text-sm font-semibold uppercase tracking-widest text-primary">Capítulo {c.number}</p>
+      {!c.isFront && <p className="text-sm font-semibold uppercase tracking-widest text-primary">Capítulo {c.number}</p>}
       <h1 className="mt-2 text-4xl leading-tight">{c.title}</h1>
       {c.intro && <Markdown>{c.intro}</Markdown>}
       <h2>Seções</h2>
