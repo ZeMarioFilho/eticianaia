@@ -65,7 +65,7 @@ function AulaPage() {
   );
 }
 
-function ResourceList({ items, external }: { items: { title: string; description?: string; linkKey: string }[]; external?: boolean }) {
+function ResourceList({ items, external }: { items: { title: string; description?: string; linkKey: string }[]; external?: boolean | undefined }) {
   if (items.length === 0) return <p className="mt-4 text-muted-foreground">Nenhum item cadastrado.</p>;
   return (
     <ul className="mt-4 divide-y border-y">

@@ -2,7 +2,7 @@ import { Download, ExternalLink, Clock } from "lucide-react";
 import { getLink } from "@/content/links";
 import { Button } from "@/components/ui/button";
 
-export function MaterialAction({ linkKey, external, label }: { linkKey?: string; external?: boolean; label?: string }) {
+export function MaterialAction({ linkKey, external, label }: { linkKey?: string | undefined; external?: boolean | undefined; label?: string | undefined }) {
   const url = getLink(linkKey);
   if (!url) {
     return (
