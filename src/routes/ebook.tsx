@@ -65,17 +65,19 @@ function Toc({ onNavigate }: { onNavigate?: () => void }) {
                   to="/ebook/$capitulo"
                   params={{ capitulo: c.slug }}
                   onClick={onNavigate}
-                  className={`flex-1 rounded px-1 py-0.5 text-sm font-semibold ${params.capitulo === c.slug && !params.secao ? "text-primary" : ""}`}
+                  className={`flex-1 rounded px-1 py-0.5 text-sm font-semibold ${c.isFront ? "uppercase tracking-widest text-xs text-primary" : ""} ${params.capitulo === c.slug && !params.secao ? "text-primary" : ""}`}
                 >
                   {c.title}
                 </Link>
               </div>
               {isOpen && (
                 <ol className="ml-6 mt-1 space-y-0.5 border-l pl-3">
-                  {c.sections.map((s) => {
+                  {c.sections.map((s, i) => {
                     const current = params.capitulo === c.slug && params.secao === s.slug;
+                    const groupStart = s.group && s.group !== c.sections[i - 1]?.group;
                     return (
-                      <li key={s.slug}>
+                      <li key={s.slug} className={s.group ? "pl-3" : undefined}>
+                        {groupStart && <p className="-ml-6 py-1 pl-3 text-sm text-muted-foreground">{s.group}</p>}
                         <Link
                           to="/ebook/$capitulo/$secao"
                           params={{ capitulo: c.slug, secao: s.slug }}
@@ -89,7 +91,7 @@ function Toc({ onNavigate }: { onNavigate?: () => void }) {
                           <ol className="ml-3 space-y-0.5 py-1">
                             {s.subsections.map((sub) => (
                               <li key={sub.id}>
-                                <a href={`#${sub.id}`} onClick={onNavigate} className="block py-0.5 text-xs text-muted-foreground hover:text-foreground">{sub.title}</a>
+                                <a href={`#${sub.id}`} onClick={onNavigate} className={`block py-0.5 text-xs hover:text-foreground ${sub.major ? "font-semibold text-foreground" : "text-muted-foreground"}`}>{sub.title}</a>
                               </li>
                             ))}
                           </ol>
