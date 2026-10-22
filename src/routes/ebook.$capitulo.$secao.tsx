@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { findAnchor, getChapter, getNeighbors, getRedirect, getSection } from "@/content/ebook";
 import { Markdown } from "@/components/portal/Markdown";
 import { SampleBadge } from "@/components/portal/MaterialAction";
+import { TitlePage } from "@/components/portal/TitlePage";
 
 export const Route = createFileRoute("/ebook/$capitulo/$secao")({
   loader: ({ params }) => {
@@ -22,6 +23,7 @@ export const Route = createFileRoute("/ebook/$capitulo/$secao")({
       { property: "og:title", content: `${loaderData?.title ?? "Seção"} — E-book` },
       { property: "og:description", content: "Seção do e-book da disciplina." },
       { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   notFoundComponent: () => <p className="px-12 py-16">Seção não encontrada.</p>,
@@ -30,8 +32,8 @@ export const Route = createFileRoute("/ebook/$capitulo/$secao")({
 
 function SectionPage() {
   const { capitulo, secao } = Route.useParams();
-  const c = getChapter(capitulo)!;
-  const s = getSection(capitulo, secao)!;
+  const c = getChapter(capitulo);
+  const s = getSection(capitulo, secao);
   const { prev, next } = getNeighbors(capitulo, secao);
   const navigate = useNavigate();
   // Links antigos com âncora (#...) que agora estão em outra página do capítulo.
@@ -43,14 +45,16 @@ function SectionPage() {
       navigate({ to: "/ebook/$capitulo/$secao", params: { capitulo, secao: target.secao }, hash: target.hash ?? "", replace: true });
     }
   }, [capitulo, secao, navigate]);
+  if (!c || !s) return null;
+  const isTitlePage = c.isFront && s.slug === "folha-de-rosto";
   return (
-    <article className="mx-auto max-w-3xl px-5 py-10 md:px-12">
+    <article className={isTitlePage ? "title-page" : "mx-auto max-w-3xl px-5 py-10 md:px-12"}>
       {c.isSample && <div className="mb-4"><SampleBadge>Capítulo de exemplo — conteúdo original ainda não integrado</SampleBadge></div>}
-      <Link to="/ebook/$capitulo" params={{ capitulo: c.slug }} className="text-sm font-semibold uppercase tracking-widest text-primary hover:underline">
+      {!isTitlePage && <Link to="/ebook/$capitulo" params={{ capitulo: c.slug }} className="text-sm font-semibold uppercase tracking-widest text-primary hover:underline">
         {c.title}
-      </Link>
+      </Link>}
       {s.group && <p className="mt-1 text-sm text-muted-foreground">{s.group}</p>}
-      <div className={s.centered ? "reading text-center" : "reading"}>
+      {isTitlePage ? <TitlePage section={s} /> : <div className={s.centered ? "reading text-center" : "reading"}>
         <h1 className="mt-2 text-4xl leading-tight">{s.title}</h1>
         {s.markdown && <Markdown>{s.markdown}</Markdown>}
         {s.subsections.map((sub) => (
@@ -59,8 +63,8 @@ function SectionPage() {
             {sub.markdown && <Markdown>{sub.markdown}</Markdown>}
           </section>
         ))}
-      </div>
-      <nav aria-label="Navegação entre tópicos" className="mt-16 grid gap-4 border-t pt-6 sm:grid-cols-2">
+      </div>}
+      <nav aria-label="Navegação entre tópicos" className={isTitlePage ? "title-page-navigation grid gap-4 border-t pt-6 sm:grid-cols-2" : "mt-16 grid gap-4 border-t pt-6 sm:grid-cols-2"}>
         {prev ? (
           <Link to="/ebook/$capitulo/$secao" params={{ capitulo: prev.chapter.slug, secao: prev.section.slug }} className="group rounded-md border p-4 hover:border-primary">
             <span className="flex items-center gap-1 text-xs text-muted-foreground"><ArrowLeft className="size-3" /> Anterior</span>

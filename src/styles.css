@@ -61,6 +61,14 @@
   --navy-foreground: oklch(0.97 0.01 290);
   --lavender: oklch(0.82 0.08 295);
   --highlight: oklch(0.9 0.09 300);
+  --editorial-paper: oklch(0.975 0.009 85);
+  --editorial-ink: oklch(0.27 0.045 255);
+  --editorial-muted: oklch(0.49 0.025 255);
+  --editorial-gold: oklch(0.64 0.07 83);
+  --editorial-line: oklch(0.86 0.025 85);
+  --book-pages: oklch(0.88 0.016 85);
+  --book-edge: oklch(0.22 0.027 255);
+  --book-shadow: oklch(0.22 0.025 255 / 0.24);
   --gradient-hero: radial-gradient(ellipse at 80% 20%, oklch(0.42 0.17 300 / 0.55), transparent 60%),
     linear-gradient(160deg, oklch(0.18 0.06 268), oklch(0.24 0.09 285));
 }
@@ -103,3 +111,38 @@
   background-image: radial-gradient(oklch(0.82 0.08 295 / 0.35) 1px, transparent 1px);
   background-size: 28px 28px;
 }
+
+/* Scoped editorial presentation; the original cover pixels remain untouched. */
+.title-page {
+  background: var(--editorial-paper);
+  color: var(--editorial-ink);
+  padding: 56px 36px 28px;
+  min-height: calc(100vh - 64px);
+  container-type: inline-size;
+}
+.title-page-composition { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: 28px; align-items: center; padding: 24px 0 48px; }
+.title-page-copy { min-width: 0; }
+.title-page-identification { font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--editorial-muted); }
+.title-page-rule { width: 38px; height: 2px; background: var(--editorial-gold); margin: 22px 0 28px; }
+.title-page h1 { font-size: 38px; font-weight: 400; line-height: 1.12; letter-spacing: 0; overflow-wrap: normal; }
+.title-page-subtitle { font-size: 17px; line-height: 1.6; margin-top: 24px; color: var(--editorial-muted); }
+.title-page-credits { margin-top: 38px; font-size: 14px; line-height: 1.65; }
+.title-page-imprint { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--editorial-muted); font-size: 12px; margin-top: 14px; }
+.title-page-stage { margin: 0; padding: 36px 12px; perspective: 1400px; display: flex; justify-content: center; min-width: 0; }
+.title-page-book { position: relative; width: 100%; max-width: 320px; transform: rotateY(-13deg) rotateZ(3deg); transform-style: preserve-3d; box-shadow: 16px 24px 26px -10px var(--book-shadow), 2px 4px 6px var(--book-shadow); }
+.title-page-book img { display: block; width: 100%; height: auto; position: relative; z-index: 1; border-radius: 1px; }
+.title-page-book::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 100%; width: 12px; background: repeating-linear-gradient(to right, var(--book-pages) 0 2px, var(--editorial-paper) 2px 3px); transform-origin: left; transform: rotateY(70deg); border-right: 2px solid var(--book-edge); }
+.title-page-navigation { margin-top: 12px; border-color: var(--editorial-line); }
+.title-page-navigation a { border-color: var(--editorial-line); border-radius: 0; color: var(--editorial-ink); }
+.title-page-navigation a:hover { border-color: var(--editorial-gold); }
+.title-page-navigation a span:first-child { color: var(--editorial-muted); }
+.title-page-navigation a span:last-child { color: inherit; }
+@container (min-width: 900px) { .title-page h1 { font-size: 48px; } }
+@container (max-width: 590px) {
+  .title-page-composition { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-top: 0; }
+  .title-page h1 { font-size: 36px; max-width: 480px; }
+  .title-page-stage { padding: 28px 20px 24px; }
+  .title-page-book { max-width: 280px; }
+  .title-page-credits { margin-top: 28px; }
+}
+@media (max-width: 639px) { .title-page { padding: 36px 24px 24px; } .title-page h1 { font-size: 34px; } }
