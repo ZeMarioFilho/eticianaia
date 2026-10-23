@@ -24,7 +24,8 @@ export const Route = createFileRoute("/aulas/$aula")({
 });
 
 function AulaPage() {
-  const a = getAula(Route.useParams().aula)!;
+  const a = getAula(Route.useParams().aula);
+  if (!a) return <p>Aula não encontrada.</p>;
   const idx = aulas.indexOf(a);
   const prev = aulas[idx - 1];
   const next = aulas[idx + 1];
@@ -37,7 +38,7 @@ function AulaPage() {
       <p className="mt-4 text-lg text-muted-foreground">{a.description}</p>
 
       <nav aria-label="Seções da aula" className="mt-8 flex flex-wrap gap-2 text-sm">
-        {[["conteudos", "Conteúdos"], ["slides", "Slides"], ["casos", "Estudos de caso"], ["complementares", "Complementares"]].map(([id, l]) => (
+        {[["conteudos", "Conteúdos"], ["slides", "Slides"], ...(a.caseStudies.length ? [["casos", "Estudos de caso"]] : []), ["complementares", "Complementares"]].map(([id, l]) => (
           <a key={id} href={`#${id}`} className="rounded-full border px-3 py-1 hover:border-primary hover:text-primary">{l}</a>
         ))}
       </nav>
@@ -50,10 +51,10 @@ function AulaPage() {
         <h2 className="text-2xl">Slides</h2>
         <div className="mt-4"><MaterialAction linkKey={a.slidesKey} label="Ver / baixar slides" /></div>
       </section>
-      <section id="casos" className="mt-12 scroll-mt-24">
+      {a.caseStudies.length > 0 && <section id="casos" className="mt-12 scroll-mt-24">
         <h2 className="text-2xl">Estudos de caso</h2>
         <ResourceList items={a.caseStudies} />
-      </section>
+      </section>}
       <section id="complementares" className="mt-12 scroll-mt-24">
         <h2 className="text-2xl">Vídeos e materiais complementares</h2>
         <ResourceList items={a.extras} external />

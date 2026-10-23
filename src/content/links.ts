@@ -1,3 +1,5 @@
+import aula01Slides from "@/assets/aula-01-slides.pdf.asset.json";
+
 /**
  * Configuração central dos endereços dos arquivos.
  * Substitua `null` pelo endereço real (ou atualize quando um link temporário expirar).
@@ -5,10 +7,13 @@
  */
 export const fileLinks: Record<string, string | null> = {
   "ebook-pdf": null,
-  "aula-1-slides": null,
+  "aula-1-slides": aula01Slides.url,
   "aula-1-estudo-caso": null,
   "aula-1-atividade": null,
   "aula-1-video": null,
+  "aula-1-video-bolhas": "https://www.ted.com/talks/eli_pariser_beware_online_filter_bubbles",
+  "aula-1-video-vigilancia": "https://www.ted.com/talks/mark_weinstein_the_rise_of_surveillance_capitalism",
+  "aula-1-video-pensamento": "https://www.ted.com/talks/alex_jaimes_how_to_build_your_critical_ai_thinking_wheel",
 };
 
 export function getLink(key?: string): string | null {
