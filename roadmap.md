@@ -1,4 +1,9 @@
 # Folha de Rosto editorial
+## Aula 01
+- [ ] Disponibilizar os slides e substituir o exemplo por resumo e conteúdos do Capítulo 1.
+- [ ] Sugerir vídeos reais e retirar estudo de caso da página da aula.
+- [ ] Verificar os links e a página da aula.
+
 ## Entrada e sumário do e-book
 - [x] Iniciar os capítulos fechados e manter a Abertura expandida.
 - [x] Redirecionar /ebook para a Folha de Rosto e verificar testes e navegação.

@@ -7,9 +7,9 @@ export const Route = createFileRoute("/aulas/")({
   head: () => ({
     meta: [
       { title: "Aulas — Ética e Implicações Sociais da IA" },
-      { name: "description", content: "Aulas da disciplina com conteúdos, slides e estudos de caso." },
+      { name: "description", content: "Aulas da disciplina com resumos, conteúdos, slides e vídeos complementares." },
       { property: "og:title", content: "Aulas — Ética e Implicações Sociais da IA" },
-      { property: "og:description", content: "Conteúdos, slides e estudos de caso de cada aula." },
+      { property: "og:description", content: "Resumos, conteúdos, slides e vídeos complementares de cada aula." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/aulas/")({
 function AulasPage() {
   return (
     <>
-      <PageHeader eyebrow="Disciplina" title="Aulas">Conteúdos, slides e estudos de caso de cada encontro.</PageHeader>
+      <PageHeader eyebrow="Disciplina" title="Aulas">Resumos, conteúdos, slides e vídeos complementares de cada encontro.</PageHeader>
       <div className="mx-auto w-full max-w-6xl px-5 py-12">
         {aulas.length === 0 ? <p>Nenhuma aula cadastrada ainda.</p> : (
           <ul className="divide-y border-y">
