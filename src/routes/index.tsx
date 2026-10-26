@@ -71,7 +71,7 @@ function Index() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-3xl px-5 py-20">
+      <section className="mx-auto w-full max-w-6xl px-5 py-20">
         <h2 className="text-3xl">Sobre a disciplina</h2>
         <p className="mt-2 text-sm font-semibold uppercase tracking-wide text-primary">{plano.curso} · {plano.cargaHoraria}</p>
         <h3 className="mt-6 text-xl">Ementa</h3>
