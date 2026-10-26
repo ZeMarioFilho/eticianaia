@@ -30,6 +30,10 @@ function Index() {
           <p className="mt-6 max-w-xl text-xl text-navy-foreground/85">
             Compreender a inteligência artificial é também compreender a sociedade que ela transforma.
           </p>
+          <p className="mt-6 flex items-center gap-3 text-sm font-medium tracking-wide text-navy-foreground/80">
+            <span className="h-px w-8 bg-lavender" aria-hidden />
+            Material elaborado pelo Prof. José Mário Souza
+          </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Button asChild size="lg" className="bg-lavender text-navy hover:bg-lavender/90">
               <Link to="/ebook"><BookOpen /> Ler o e-book</Link>
