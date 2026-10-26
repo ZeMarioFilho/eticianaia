@@ -5,10 +5,9 @@ import { useState } from "react";
 const nav = [
   { to: "/", label: "Início", exact: true },
   { to: "/ebook", label: "E-book" },
-  { to: "/plano-de-ensino", label: "Plano de Ensino" },
   { to: "/aulas", label: "Aulas" },
   { to: "/materiais", label: "Materiais" },
-  { to: "/referencias", label: "Referências" },
+  { to: "/plano-de-ensino", label: "Plano de Ensino" },
 ] as const;
 
 export function SiteHeader() {
@@ -64,7 +63,7 @@ export function SiteFooter() {
           <p className="mt-2 flex gap-4 md:justify-end">
             <Link to="/ebook" className="hover:text-navy-foreground">E-book</Link>
             <Link to="/materiais" className="hover:text-navy-foreground">Materiais</Link>
-            <Link to="/referencias" className="hover:text-navy-foreground">Referências</Link>
+            <Link to="/plano-de-ensino" className="hover:text-navy-foreground">Plano de Ensino</Link>
           </p>
         </div>
       </div>
