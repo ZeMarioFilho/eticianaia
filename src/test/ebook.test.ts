@@ -106,7 +106,7 @@ describe("Capítulo 1 em Markdown", () => {
 
 describe("Abertura", () => {
   it("vem antes do Capítulo 1, sem número de capítulo", () => {
-    expect(chapters.map((c) => c.slug)).toEqual(["abertura", "capitulo-1", "capitulo-2"]);
+    expect(chapters.map((c) => c.slug)).toEqual(["abertura", "capitulo-1", "capitulo-2", "capitulo-3"]);
     expect(abertura.isFront).toBe(true);
     expect(abertura.sections.map((s) => s.slug)).toEqual(["folha-de-rosto", "apresentacao", "introducao"]);
   });
@@ -123,7 +123,7 @@ describe("Abertura", () => {
 
 describe("navegação", () => {
   it("segue Abertura → Capítulo 1 → Capítulo 2", () => {
-    expect(topics.map((t) => t.chapter.slug).filter((s, i, a) => a.indexOf(s) === i)).toEqual(["abertura", "capitulo-1", "capitulo-2"]);
+    expect(topics.map((t) => t.chapter.slug).filter((s, i, a) => a.indexOf(s) === i)).toEqual(["abertura", "capitulo-1", "capitulo-2", "capitulo-3"]);
     expect(getNeighbors("abertura", "introducao").next?.section.slug).toBe("grande-pergunta-do-capitulo");
     expect(getNeighbors("capitulo-1", "abertura-provocativa").next?.section.slug).toBe(BLOCOS[0]);
     expect(getNeighbors("capitulo-1", BLOCOS[3] ?? "").next?.section.slug).toBe("ia-em-debate");

@@ -39,7 +39,7 @@ describe("Capítulo 2 original", () => {
       expect(getNeighbors("capitulo-2", blocks[i] ?? "").next?.section.slug).toBe(blocks[i + 1]);
     }
     expect(getNeighbors("capitulo-2", blocks[3] ?? "").next?.section.slug).toBe("ia-em-debate");
-    expect(getNeighbors("capitulo-2", "para-aprofundar").next).toBeUndefined();
+    expect(getNeighbors("capitulo-2", "para-aprofundar").next?.chapter.slug).toBe("capitulo-3");
   });
 
   it("mantém sete atividades, três casos reais e quinze perguntas", () => {
