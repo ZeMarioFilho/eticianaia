@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
-import { aulas, getAula } from "@/content/aulas";
+import { aulasDisponiveis as aulas, getAula } from "@/content/aulas";
 import { MaterialAction, SampleBadge } from "@/components/portal/MaterialAction";
 
 export const Route = createFileRoute("/aulas/$aula")({
