@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { aulas } from "@/content/aulas";
 import { AulaCards } from "@/components/portal/AulaCard";
 import { recentes } from "@/content/materiais";
-import { MaterialAction, SampleBadge } from "@/components/portal/MaterialAction";
+import { MaterialAction } from "@/components/portal/MaterialAction";
+import { planoDeEnsino as plano } from "@/content/plano-de-ensino";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -72,10 +73,15 @@ function Index() {
 
       <section className="mx-auto w-full max-w-3xl px-5 py-20">
         <h2 className="text-3xl">Sobre a disciplina</h2>
-        <div className="mt-3"><SampleBadge /></div>
-        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-          [Texto de exemplo] Apresentação da disciplina a ser substituída pela ementa e descrição oficiais.
-        </p>
+        <p className="mt-2 text-sm font-semibold uppercase tracking-wide text-primary">{plano.curso} · {plano.cargaHoraria}</p>
+        <h3 className="mt-6 text-xl">Ementa</h3>
+        <p className="mt-2 text-lg leading-relaxed text-muted-foreground">{plano.ementa}</p>
+        <h3 className="mt-6 text-xl">Conteúdo programático</h3>
+        <ul className="mt-2 list-disc space-y-1 pl-6 text-muted-foreground">{plano.conteudo.map((c) => <li key={c}>{c}</li>)}</ul>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <Button asChild><Link to="/plano-de-ensino">Ver plano de ensino completo</Link></Button>
+          <MaterialAction linkKey={plano.linkKey} label="Baixar plano de ensino (PDF)" />
+        </div>
       </section>
     </>
   );
