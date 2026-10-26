@@ -22,5 +22,14 @@
 - [x] Preservar a numeração e os destaques do documento, conferindo todas as palavras.
 - [x] Atualizar testes e verificar sumário, busca e navegação no leitor.
 
+## Integração do Capítulo 3
+- [x] Integrar o PDF integral com quatro blocos em páginas próprias e destaques preservados.
+- [x] Atualizar testes e verificar navegação a partir do Capítulo 2.
+
+## Integração do Capítulo 4
+- [x] Integrar o PDF integral (Privacidade, Vigilância e LGPD), conferido palavra por palavra.
+- [x] Corrigir três títulos não detectados na conversão (dois casos reais e a Atividade 9).
+- [x] Atualizar testes e verificar sumário e navegação a partir do Capítulo 3 no navegador.
+
 ## Aulas em cards
 - [x] Cards com as 6 aulas, datas, horários e situação na página inicial e em Aulas.
