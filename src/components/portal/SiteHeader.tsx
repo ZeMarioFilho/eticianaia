@@ -5,6 +5,7 @@ import { useState } from "react";
 const nav = [
   { to: "/", label: "Início", exact: true },
   { to: "/ebook", label: "E-book" },
+  { to: "/plano-de-ensino", label: "Plano de Ensino" },
   { to: "/aulas", label: "Aulas" },
   { to: "/materiais", label: "Materiais" },
   { to: "/referencias", label: "Referências" },

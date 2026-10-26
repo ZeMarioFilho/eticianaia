@@ -1,4 +1,5 @@
 import aula01Slides from "@/assets/aula-01-slides.pdf.asset.json";
+import planoEnsino from "@/assets/plano-de-ensino.pdf.asset.json";
 
 /**
  * Configuração central dos endereços dos arquivos.
@@ -7,6 +8,7 @@ import aula01Slides from "@/assets/aula-01-slides.pdf.asset.json";
  */
 export const fileLinks: Record<string, string | null> = {
   "ebook-pdf": null,
+  "plano-ensino-pdf": planoEnsino.url,
   "aula-1-slides": aula01Slides.url,
   "aula-1-estudo-caso": null,
   "aula-1-atividade": null,
