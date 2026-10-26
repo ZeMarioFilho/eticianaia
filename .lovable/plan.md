@@ -2,15 +2,14 @@
 
 ## O que muda
 - A seção "Aulas" da página inicial passa de lista em linhas para cards, em grade: 3 por linha no computador, 2 no tablet e 1 no celular.
-- Cada card mostra o número grande ("01"), o título (se houver), o dia, a data e o horário, além de um selo de situação:
-  - Aula 01: "Disponível", com o título "IA, Sociedade e Poder Algorítmico" e o link "Acessar aula →". Data: sexta, 23/10, das 19h às 22h.
-  - Aulas 02 a 06: selo "Em construção" e card mais discreto, sem link.
-    - Aula 02: quinta, 29/10, das 19h às 22h
-    - Aula 03: sexta, 30/10, das 19h às 22h
-    - Aula 04: sábado, 31/10, das 08h às 12h
-    - Aula 05: sábado, 31/10, das 13h às 17h
-    - Aula 06: quinta, 05/11, das 19h às 22h. Você escreveu 05/10, mas acredito que seja 05/11, porque essa é a quinta-feira depois do dia 31/10.
-- Nas aulas 02 a 06 não vou criar títulos nem descrições. Elas aparecem como "Aula 02" e assim por diante até você me enviar o conteúdo.
+- Cada card mostra o número grande ("01"), o título, o capítulo relacionado do e-book ("Capítulo 1 do e-book"), o dia, a data, o horário e um selo de situação:
+  - Aula 01: IA, Sociedade e Poder Algorítmico. Sexta, 23/10, das 19h às 22h. Selo "Disponível" e link "Acessar aula →".
+  - Aula 02: Viés Algorítmico, Fairness e Discriminação. Quinta, 29/10, das 19h às 22h.
+  - Aula 03: Responsabilidade (Accountability), Transparência (FAT/ML) e Explainable AI (XAI). Sexta, 30/10, das 19h às 22h.
+  - Aula 04: Privacidade, Vigilância e LGPD. Sábado, 31/10, das 08h às 12h.
+  - Aula 05: IA, Trabalho e Transformação Profissional. Sábado, 31/10, das 13h às 17h.
+  - Aula 06: Governança, Regulação e IA Responsável. Quinta, 05/11, das 19h às 22h. Você escreveu 05/10, mas acredito que seja 05/11, a quinta-feira seguinte ao dia 31/10.
+- As aulas 02 a 06 recebem o selo "Em construção", aparecem com destaque mais discreto e ainda não podem ser clicadas. Não vou criar descrições para elas.
 - A página "Aulas" também vai listar as 6 aulas com datas e situação, para ficar igual à página inicial.
 
 ## O que não muda
