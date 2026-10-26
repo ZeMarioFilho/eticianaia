@@ -59,7 +59,7 @@ export function SiteFooter() {
           <p className="mt-2 text-sm">Disciplina de pós-graduação. Portal de acesso público aos conteúdos.</p>
         </div>
         <div className="text-sm md:text-right">
-          <p>Informações institucionais a serem cadastradas.</p>
+          <p>Conteúdo produzido pelo Prof. José Mário Souza · 2026</p>
           <p className="mt-2 flex gap-4 md:justify-end">
             <Link to="/ebook" className="hover:text-navy-foreground">E-book</Link>
             <Link to="/materiais" className="hover:text-navy-foreground">Materiais</Link>
