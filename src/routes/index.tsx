@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, Library } from "lucide-react";
+import { BookOpen, Library } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { aulas } from "@/content/aulas";
+import { AulaCards } from "@/components/portal/AulaCard";
 import { recentes } from "@/content/materiais";
 import { MaterialAction, SampleBadge } from "@/components/portal/MaterialAction";
 
@@ -50,20 +51,7 @@ function Index() {
           <h2 className="text-3xl">Aulas</h2>
           <Link to="/aulas" className="text-sm font-semibold text-primary hover:underline">Ver todas</Link>
         </div>
-        <ul className="mt-6 divide-y border-y">
-          {aulas.map((a) => (
-            <li key={a.slug}>
-              <Link to="/aulas/$aula" params={{ aula: a.slug }} className="group flex items-center gap-6 py-5">
-                <span className="font-display text-4xl text-lavender">{String(a.number).padStart(2, "0")}</span>
-                <span className="flex-1">
-                  <span className="block text-lg font-semibold group-hover:text-primary">{a.title}</span>
-                  <span className="block text-muted-foreground">{a.description}</span>
-                </span>
-                <ArrowRight className="size-5 text-muted-foreground group-hover:text-primary" aria-hidden />
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-6"><AulaCards aulas={aulas} /></div>
       </section>
 
       <section className="bg-muted/60">

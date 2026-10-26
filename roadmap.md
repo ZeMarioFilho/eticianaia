@@ -21,3 +21,6 @@
 - [x] Substituir o capítulo de exemplo pelo PDF integral, com quatro blocos em páginas próprias.
 - [x] Preservar a numeração e os destaques do documento, conferindo todas as palavras.
 - [x] Atualizar testes e verificar sumário, busca e navegação no leitor.
+
+## Aulas em cards
+- [x] Cards com as 6 aulas, datas, horários e situação na página inicial e em Aulas.

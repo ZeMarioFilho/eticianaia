@@ -10,6 +10,11 @@ export type Aula = {
   caseStudies: AulaResource[];
   extras: AulaResource[];
   isSample: boolean;
+  chapter: number;
+  weekday: string;
+  date: string;
+  time: string;
+  status: "disponivel" | "em-construcao";
 };
 
 export const aulas: Aula[] = [
@@ -36,7 +41,20 @@ export const aulas: Aula[] = [
       { title: "How to Build your Critical AI Thinking Wheel? — Alex Jaimes (TEDx)", description: "Sugestão de vídeo: pensamento crítico no uso da IA e reflexão sobre decisões mediadas por algoritmos.", linkKey: "aula-1-video-pensamento" },
     ],
     isSample: false,
+    chapter: 1, weekday: "Sexta", date: "23/10", time: "19h às 22h", status: "disponivel",
   },
+  ...([
+    [2, "Viés Algorítmico, Fairness e Discriminação", "Quinta", "29/10", "19h às 22h"],
+    [3, "Responsabilidade (Accountability), Transparência (FAT/ML) e Explainable AI (XAI)", "Sexta", "30/10", "19h às 22h"],
+    [4, "Privacidade, Vigilância e LGPD", "Sábado", "31/10", "08h às 12h"],
+    [5, "IA, Trabalho e Transformação Profissional", "Sábado", "31/10", "13h às 17h"],
+    [6, "Governança, Regulação e IA Responsável", "Quinta", "05/11", "19h às 22h"],
+  ] as const).map(([n, title, weekday, date, time]): Aula => ({
+    slug: `aula-${n}`, number: n, title, description: "", topics: [], caseStudies: [], extras: [],
+    isSample: false, chapter: n, weekday, date, time, status: "em-construcao",
+  })),
 ];
 
-export const getAula = (slug: string) => aulas.find((a) => a.slug === slug);
+export const aulasDisponiveis = aulas.filter((a) => a.status === "disponivel");
+
+export const getAula = (slug: string) => aulasDisponiveis.find((a) => a.slug === slug);
