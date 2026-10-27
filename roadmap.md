@@ -36,5 +36,10 @@
 - [x] Cinco blocos em páginas próprias; corrigir cinco títulos não detectados (quatro casos reais e a Atividade 5).
 - [x] Atualizar testes e verificar navegação a partir do Capítulo 4 no navegador.
 
+## Integração do Capítulo 6
+- [x] Integrar o PDF integral (Governança, Regulação e IA Responsável), conferido palavra por palavra.
+- [x] Cinco blocos em páginas próprias; corrigir quatro títulos de casos reais não detectados (um deles dividido em dois).
+- [x] Atualizar testes e verificar navegação a partir do Capítulo 5 no navegador.
+
 ## Aulas em cards
 - [x] Cards com as 6 aulas, datas, horários e situação na página inicial e em Aulas.
