@@ -10,9 +10,9 @@ describe("Capítulo 6", () => {
     const last = getChapter("capitulo-5")!.sections.at(-1)!;
     expect(getNeighbors("capitulo-5", last.slug).next?.chapter.slug).toBe("capitulo-6");
   });
-  it("termina em 1.11. Para Aprofundar e não tem página seguinte", () => {
+  it("termina em 1.11. Para Aprofundar e segue para as Considerações Finais", () => {
     expect(c.sections.at(-1)!.title).toBe("1.11. Para Aprofundar");
-    expect(getNeighbors("capitulo-6", c.sections.at(-1)!.slug).next).toBeUndefined();
+    expect(getNeighbors("capitulo-6", c.sections.at(-1)!.slug).next?.section.slug).toBe("consideracoes-finais");
   });
   it("tem os dois debates, os quatro casos reais e as dez atividades como subseções", () => {
     const debates = c.sections.find((s) => s.title.startsWith("1.5."))!;
