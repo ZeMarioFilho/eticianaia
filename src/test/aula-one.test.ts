@@ -23,3 +23,14 @@ describe("Aula 01 do autor", () => {
     for (const video of videos) expect(getLink(video.linkKey)).toMatch(/^https:\/\//);
   });
 });
+describe("Materiais de estudo da Aula 01", () => {
+  it("inclui vídeo-resumo, áudio, infográfico e mapa mental na aula e nos materiais", async () => {
+    const { materiais } = await import("@/content/materiais");
+    const keys = ["aula-1-video-resumo", "aula-1-audio", "aula-1-infografico", "aula-1-mapa-mental"];
+    expect(getAula("aula-1")?.materials.map((m) => m.linkKey)).toEqual(keys);
+    for (const k of keys) {
+      expect(getLink(k)).toMatch(/^\/__l5e\/assets-v1\//);
+      expect(materiais.some((m) => m.linkKey === k && m.aula === "aula-1")).toBe(true);
+    }
+  });
+});

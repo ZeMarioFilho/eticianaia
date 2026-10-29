@@ -1,4 +1,8 @@
 import aula01Slides from "@/assets/aula-01-slides.pdf.asset.json";
+import aula01Audio from "@/assets/aula-01-audio.m4a.asset.json";
+import aula01VideoResumo from "@/assets/aula-01-video-resumo.mp4.asset.json";
+import aula01Infografico from "@/assets/aula-01-infografico.png.asset.json";
+import aula01MapaMental from "@/assets/aula-01-mapa-mental.png.asset.json";
 import planoEnsino from "@/assets/plano-de-ensino.pdf.asset.json";
 
 /**
@@ -10,6 +14,10 @@ export const fileLinks: Record<string, string | null> = {
   "ebook-pdf": null,
   "plano-ensino-pdf": planoEnsino.url,
   "aula-1-slides": aula01Slides.url,
+  "aula-1-audio": aula01Audio.url,
+  "aula-1-video-resumo": aula01VideoResumo.url,
+  "aula-1-infografico": aula01Infografico.url,
+  "aula-1-mapa-mental": aula01MapaMental.url,
   "aula-1-estudo-caso": null,
   "aula-1-atividade": null,
   "aula-1-video": null,

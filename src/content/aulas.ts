@@ -7,6 +7,7 @@ export type Aula = {
   description: string;
   topics: string[];
   slidesKey?: string;
+  materials: AulaResource[];
   caseStudies: AulaResource[];
   extras: AulaResource[];
   isSample: boolean;
@@ -34,6 +35,12 @@ export const aulas: Aula[] = [
       "IA generativa, autoria, criatividade e pensamento crítico",
     ],
     slidesKey: "aula-1-slides",
+    materials: [
+      { title: "Vídeo-resumo da Aula 01", description: "Síntese da aula em vídeo curto.", linkKey: "aula-1-video-resumo" },
+      { title: "Áudio da Aula 01", description: "Os conteúdos da aula em formato de áudio.", linkKey: "aula-1-audio" },
+      { title: "Infográfico", description: "Os principais conceitos da aula em uma imagem.", linkKey: "aula-1-infografico" },
+      { title: "Mapa mental", description: "A organização dos temas da aula.", linkKey: "aula-1-mapa-mental" },
+    ],
     caseStudies: [],
     extras: [
       { title: "Beware online ‘filter bubbles’ — Eli Pariser (TED)", description: "Sugestão de vídeo: personalização de notícias e resultados, diversidade de perspectivas e debate público.", linkKey: "aula-1-video-bolhas" },
@@ -50,7 +57,7 @@ export const aulas: Aula[] = [
     [5, "IA, Trabalho e Transformação Profissional", "Sábado", "31/10", "13h às 17h"],
     [6, "Governança, Regulação e IA Responsável", "Quinta", "05/11", "19h às 22h"],
   ] as const).map(([n, title, weekday, date, time]): Aula => ({
-    slug: `aula-${n}`, number: n, title, description: "", topics: [], caseStudies: [], extras: [],
+    slug: `aula-${n}`, number: n, title, description: "", topics: [], materials: [], caseStudies: [], extras: [],
     isSample: false, chapter: n, weekday, date, time, status: "em-construcao",
   })),
 ];
