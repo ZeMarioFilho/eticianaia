@@ -11,6 +11,23 @@ export function MaterialAction({ linkKey, external, label }: { linkKey?: string 
       </span>
     );
   }
+  const kind = mediaKind(url);
+  if (kind === "audio") {
+    return <audio controls preload="none" src={url} className="w-full max-w-sm" aria-label="Ouvir áudio">Seu navegador não reproduz áudio.</audio>;
+  }
+  if (kind === "video") {
+    return <video controls preload="metadata" playsInline src={url} className="w-full max-w-md rounded-md border bg-muted" aria-label="Assistir vídeo">Seu navegador não reproduz vídeo.</video>;
+  }
+  if (kind === "image") {
+    const name = decodeURIComponent(url.split("/").pop() ?? "imagem.png");
+    return (
+      <Button asChild size="sm" variant="outline">
+        <a href={url} download={name}>
+          <Download className="size-4" aria-hidden /> Baixar
+        </a>
+      </Button>
+    );
+  }
   return (
     <Button asChild size="sm" variant="outline">
       <a href={url} target="_blank" rel="noopener noreferrer">
@@ -19,6 +36,15 @@ export function MaterialAction({ linkKey, external, label }: { linkKey?: string 
       </a>
     </Button>
   );
+}
+
+/** Tipo de mídia pelo endereço do arquivo: áudio/vídeo tocam na página, imagens são baixadas. */
+export function mediaKind(url: string): "audio" | "video" | "image" | "other" {
+  const ext = url.split("?")[0]!.split(".").pop()?.toLowerCase() ?? "";
+  if (["m4a", "mp3", "ogg", "wav", "aac"].includes(ext)) return "audio";
+  if (["mp4", "webm", "mov"].includes(ext)) return "video";
+  if (["png", "jpg", "jpeg", "webp", "gif"].includes(ext)) return "image";
+  return "other";
 }
 
 export function SampleBadge({ children = "Conteúdo de exemplo" }: { children?: string }) {
