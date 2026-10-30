@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aulas, aulasDisponiveis, getAula } from "@/content/aulas";
+import { aulas, aulasDisponiveis } from "@/content/aulas";
 
 describe("cronograma das aulas", () => {
   it("tem 6 aulas com datas e horários informados", () => {
