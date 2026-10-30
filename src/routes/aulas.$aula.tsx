@@ -38,7 +38,7 @@ function AulaPage() {
       <p className="mt-4 text-lg text-muted-foreground">{a.description}</p>
 
       <nav aria-label="Seções da aula" className="mt-8 flex flex-wrap gap-2 text-sm">
-        {[["conteudos", "Conteúdos"], ["slides", "Slides"], ...(a.materials.length ? [["materiais", "Materiais da aula"]] : []), ...(a.caseStudies.length ? [["casos", "Estudos de caso"]] : []), ["complementares", "Complementares"]].map(([id, l]) => (
+        {[["conteudos", "Conteúdos"], ["slides", "Slides"], ...(a.materials.length ? [["materiais", "Materiais da aula"]] : []), ...(a.caseStudies.length ? [["casos", "Estudos de caso"]] : []), ...(a.extras.length ? [["complementares", "Complementares"]] : [])].map(([id, l]) => (
           <a key={id} href={`#${id}`} className="rounded-full border px-3 py-1 hover:border-primary hover:text-primary">{l}</a>
         ))}
       </nav>
@@ -59,10 +59,10 @@ function AulaPage() {
         <h2 className="text-2xl">Estudos de caso</h2>
         <ResourceList items={a.caseStudies} />
       </section>}
-      <section id="complementares" className="mt-12 scroll-mt-24">
+      {a.extras.length > 0 && <section id="complementares" className="mt-12 scroll-mt-24">
         <h2 className="text-2xl">Vídeos e materiais complementares</h2>
         <ResourceList items={a.extras} external />
-      </section>
+      </section>}
 
       <nav className="mt-16 flex justify-between border-t pt-6 text-sm font-semibold">
         {prev ? <Link to="/aulas/$aula" params={{ aula: prev.slug }} className="text-primary">← {prev.title}</Link> : <span />}

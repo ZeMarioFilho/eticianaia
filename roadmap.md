@@ -43,3 +43,8 @@
 
 ## Aulas em cards
 - [x] Cards com as 6 aulas, datas, horários e situação na página inicial e em Aulas.
+
+## Materiais da Aula 02
+- [x] Subir slides, vídeo-resumo, áudio, infográfico e mapa mental enviados pelo autor.
+- [x] Resumo e conteúdos da aula redigidos a partir dos slides (Capítulo 2 do e-book).
+- [x] Atualizar aulas, links, materiais e testes; verificar a página no navegador.
