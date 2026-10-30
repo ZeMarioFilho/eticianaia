@@ -3,6 +3,11 @@ import aula01Audio from "@/assets/aula-01-audio.m4a.asset.json";
 import aula01VideoResumo from "@/assets/aula-01-video-resumo.mp4.asset.json";
 import aula01Infografico from "@/assets/aula-01-infografico.png.asset.json";
 import aula01MapaMental from "@/assets/aula-01-mapa-mental.png.asset.json";
+import aula02Slides from "@/assets/aula-02-slides.pdf.asset.json";
+import aula02Audio from "@/assets/aula-02-audio.m4a.asset.json";
+import aula02VideoResumo from "@/assets/aula-02-video-resumo.mp4.asset.json";
+import aula02Infografico from "@/assets/aula-02-infografico.png.asset.json";
+import aula02MapaMental from "@/assets/aula-02-mapa-mental.png.asset.json";
 import planoEnsino from "@/assets/plano-de-ensino.pdf.asset.json";
 
 /**
@@ -24,6 +29,11 @@ export const fileLinks: Record<string, string | null> = {
   "aula-1-video-bolhas": "https://www.ted.com/talks/eli_pariser_beware_online_filter_bubbles",
   "aula-1-video-vigilancia": "https://www.ted.com/talks/mark_weinstein_the_rise_of_surveillance_capitalism",
   "aula-1-video-pensamento": "https://www.ted.com/talks/alex_jaimes_how_to_build_your_critical_ai_thinking_wheel",
+  "aula-2-slides": aula02Slides.url,
+  "aula-2-audio": aula02Audio.url,
+  "aula-2-video-resumo": aula02VideoResumo.url,
+  "aula-2-infografico": aula02Infografico.url,
+  "aula-2-mapa-mental": aula02MapaMental.url,
 };
 
 export function getLink(key?: string): string | null {
