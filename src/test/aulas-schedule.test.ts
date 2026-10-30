@@ -12,8 +12,8 @@ describe("cronograma das aulas", () => {
       "6 Quinta 05/11 19h às 22h",
     ]);
   });
-  it("só a Aula 01 está disponível", () => {
-    expect(aulasDisponiveis.map((a) => a.number)).toEqual([1]);
-    expect(getAula("aula-2")).toBeUndefined();
+  it("as Aulas 01 e 02 estão disponíveis e a 03 a 06 em construção", () => {
+    expect(aulasDisponiveis.map((a) => a.number)).toEqual([1, 2]);
+    expect(aulas.filter((a) => a.status === "em-construcao").map((a) => a.number)).toEqual([3, 4, 5, 6]);
   });
 });
