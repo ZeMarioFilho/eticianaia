@@ -48,3 +48,8 @@
 - [x] Subir slides, vídeo-resumo, áudio, infográfico e mapa mental enviados pelo autor.
 - [x] Resumo e conteúdos da aula redigidos a partir dos slides (Capítulo 2 do e-book).
 - [x] Atualizar aulas, links, materiais e testes; verificar a página no navegador.
+
+## Aula 03 e cronograma revisado
+- [x] Incluir os cinco materiais da Aula 03 na aula e na biblioteca, com resumo fiel aos slides.
+- [x] Transferir os horários das aulas 04–06 para 03–05 e deixar Aula 06 sem data e horário.
+- [x] Atualizar testes e verificar aula, materiais e cronograma no navegador; download confirmado e arquivos de áudio/vídeo acessíveis (decodificação não verificada).

@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Lesson schedule fields are nullable; an undated lesson shows a pending-date label and no time, so postponed classes never retain a superseded slot.
 - Reader entry and initial TOC state are centralized in `src/lib/ebook-navigation.ts`; keep `/ebook` as a permanent redirect so existing published links remain usable.
 - All portal content (e-book, aulas, materiais, referências) lives in `src/content/`; UI reads from it — add content there, never hardcode in routes.
 - Lesson case-study navigation and sections render only when the lesson has case-study resources, so an empty list removes the section without affecting other lessons.

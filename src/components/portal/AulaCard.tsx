@@ -24,8 +24,8 @@ function AulaCard({ aula: a }: { aula: Aula }) {
       <h3 className={cn("mt-5 text-xl leading-snug", ready && "group-hover:text-primary")}>{a.title}</h3>
       <p className="mt-1 text-sm text-muted-foreground">Capítulo {a.chapter} do e-book</p>
       <div className="mt-5 space-y-1.5 text-sm text-muted-foreground">
-        <p className="flex items-center gap-2"><CalendarDays className="size-4" aria-hidden />{a.weekday}, {a.date}</p>
-        <p className="flex items-center gap-2"><Clock className="size-4" aria-hidden />{a.time}</p>
+        <p className="flex items-center gap-2"><CalendarDays className="size-4" aria-hidden />{a.date ? `${a.weekday}, ${a.date}` : "Data a definir com a turma"}</p>
+        {a.time && <p className="flex items-center gap-2"><Clock className="size-4" aria-hidden />{a.time}</p>}
       </div>
       {ready && (
         <span className="mt-auto flex items-center gap-1 pt-6 text-sm font-semibold text-primary">
