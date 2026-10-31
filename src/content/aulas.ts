@@ -12,9 +12,9 @@ export type Aula = {
   extras: AulaResource[];
   isSample: boolean;
   chapter: number;
-  weekday: string;
-  date: string;
-  time: string;
+  weekday: string | null;
+  date: string | null;
+  time: string | null;
   status: "disponivel" | "em-construcao";
 };
 
@@ -79,11 +79,39 @@ export const aulas: Aula[] = [
     isSample: false,
     chapter: 2, weekday: "Quinta", date: "29/10", time: "19h às 22h", status: "disponivel",
   },
+  {
+    slug: "aula-3",
+    number: 3,
+    title: "Responsabilidade (Accountability), Transparência (FAT/ML) e Explainable AI (XAI)",
+    description: "A aula discute como construir confiança em sistemas inteligentes cujas decisões nem sempre conseguimos compreender. Examina a opacidade das caixas-pretas algorítmicas, seus riscos e as contribuições da Explainable AI (XAI) para tornar decisões mais compreensíveis, incluindo os limites das explicações. Apresenta a transparência como algo que vai além de abrir o código: envolve conhecer dados, critérios, limitações e possibilidades de revisão e contestação. Ao abordar accountability, reflete sobre quem deve responder pelas decisões da IA e sobre a importância de uma supervisão humana significativa. Casos de aplicação, auditoria algorítmica e atividades práticas ajudam a discutir a relação entre eficiência, explicabilidade e responsabilidade social.",
+    topics: [
+      "Confiança em sistemas inteligentes e decisões automatizadas",
+      "Caixas-pretas algorítmicas e os riscos da opacidade",
+      "Explainable AI (XAI): decisões compreensíveis",
+      "Técnicas e abordagens de explicabilidade",
+      "Os limites das explicações algorítmicas",
+      "Transparência além da abertura do código",
+      "Accountability: responsabilidade e prestação de contas",
+      "Supervisão humana e automação acrítica",
+      "Auditoria algorítmica e aplicações em decisões sobre pessoas",
+      "Eficiência versus transparência e construção de uma IA confiável",
+    ],
+    slidesKey: "aula-3-slides",
+    materials: [
+      { title: "Vídeo-resumo da Aula 03", description: "Síntese da aula em vídeo curto.", linkKey: "aula-3-video-resumo" },
+      { title: "Áudio da Aula 03", description: "Os conteúdos da aula em formato de áudio.", linkKey: "aula-3-audio" },
+      { title: "Infográfico", description: "Os principais conceitos da aula em uma imagem.", linkKey: "aula-3-infografico" },
+      { title: "Mapa mental", description: "A organização dos temas da aula.", linkKey: "aula-3-mapa-mental" },
+    ],
+    caseStudies: [],
+    extras: [],
+    isSample: false,
+    chapter: 3, weekday: "Sábado", date: "31/10", time: "08h às 12h", status: "disponivel",
+  },
   ...([
-    [3, "Responsabilidade (Accountability), Transparência (FAT/ML) e Explainable AI (XAI)", "Sexta", "30/10", "19h às 22h"],
-    [4, "Privacidade, Vigilância e LGPD", "Sábado", "31/10", "08h às 12h"],
-    [5, "IA, Trabalho e Transformação Profissional", "Sábado", "31/10", "13h às 17h"],
-    [6, "Governança, Regulação e IA Responsável", "Quinta", "05/11", "19h às 22h"],
+    [4, "Privacidade, Vigilância e LGPD", "Sábado", "31/10", "13h às 17h"],
+    [5, "IA, Trabalho e Transformação Profissional", "Quinta", "05/11", "19h às 22h"],
+    [6, "Governança, Regulação e IA Responsável", null, null, null],
   ] as const).map(([n, title, weekday, date, time]): Aula => ({
     slug: `aula-${n}`, number: n, title, description: "", topics: [], materials: [], caseStudies: [], extras: [],
     isSample: false, chapter: n, weekday, date, time, status: "em-construcao",

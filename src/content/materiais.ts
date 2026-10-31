@@ -15,6 +15,11 @@ export type Material = {
 };
 
 export const materiais: Material[] = [
+  { id: "aula-3-slides", title: "Slides da Aula 03 — Responsabilidade (Accountability), Transparência (FAT/ML) e Explainable AI (XAI)", description: "Slides originais da Aula 03 em PDF.", category: "Slides", aula: "aula-3", related: "Aula 3", linkKey: "aula-3-slides", date: "2026-10-31" },
+  { id: "aula-3-video-resumo", title: "Vídeo-resumo da Aula 03", description: "Vídeo curto com a síntese da Aula 03.", category: "Vídeos", aula: "aula-3", related: "Aula 3", linkKey: "aula-3-video-resumo", date: "2026-10-31", external: true },
+  { id: "aula-3-audio", title: "Áudio da Aula 03", description: "Versão em áudio com os conteúdos da Aula 03.", category: "Áudios", aula: "aula-3", related: "Aula 3", linkKey: "aula-3-audio", date: "2026-10-31", external: true },
+  { id: "aula-3-infografico", title: "Infográfico da Aula 03", description: "Infográfico com os principais conceitos da Aula 03.", category: "Infográficos e mapas", aula: "aula-3", related: "Aula 3", linkKey: "aula-3-infografico", date: "2026-10-31", external: true },
+  { id: "aula-3-mapa-mental", title: "Mapa mental da Aula 03", description: "Mapa mental com a organização dos temas da Aula 03.", category: "Infográficos e mapas", aula: "aula-3", related: "Aula 3", linkKey: "aula-3-mapa-mental", date: "2026-10-31", external: true },
   { id: "plano-de-ensino", title: "Plano de Ensino da disciplina (PDF)", description: "Ementa, conteúdo programático e bibliografia básica.", category: "Plano de ensino", related: "Todas as aulas", linkKey: "plano-ensino-pdf", date: "2026-10-26" },
   { id: "ebook", title: "E-book completo (PDF)", description: "Versão original em PDF do e-book da disciplina.", category: "E-book", related: "Todos os capítulos", linkKey: "ebook-pdf", date: "2026-10-01" },
   { id: "aula-1-slides", title: "Slides da Aula 01 — IA, Sociedade e Poder Algorítmico", description: "Slides originais da Aula 01 em PDF.", category: "Slides", aula: "aula-1", related: "Aula 1", linkKey: "aula-1-slides", date: "2026-10-23" },
