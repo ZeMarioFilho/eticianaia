@@ -14,6 +14,11 @@ import aula03Audio from "@/assets/aula-03-audio.m4a.asset.json";
 import aula03VideoResumo from "@/assets/aula-03-video-resumo.mp4.asset.json";
 import aula03Infografico from "@/assets/aula-03-infografico.png.asset.json";
 import aula03MapaMental from "@/assets/aula-03-mapa-mental.png.asset.json";
+import aula04Slides from "@/assets/aula-04-slides.pdf.asset.json";
+import aula04Audio from "@/assets/aula-04-audio.m4a.asset.json";
+import aula04VideoResumo from "@/assets/aula-04-video-resumo.mp4.asset.json";
+import aula04Infografico from "@/assets/aula-04-infografico.png.asset.json";
+import aula04MapaMental from "@/assets/aula-04-mapa-mental.png.asset.json";
 
 /**
  * Configuração central dos endereços dos arquivos.
