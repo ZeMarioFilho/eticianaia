@@ -15,6 +15,11 @@ export type Material = {
 };
 
 export const materiais: Material[] = [
+  { id: "aula-4-slides", title: "Slides da Aula 04 — Privacidade, Vigilância e LGPD", description: "Slides originais da Aula 04 em PDF.", category: "Slides", aula: "aula-4", related: "Aula 4", linkKey: "aula-4-slides", date: "2026-10-31" },
+  { id: "aula-4-video-resumo", title: "Vídeo-resumo da Aula 04", description: "Vídeo curto com a síntese da Aula 04.", category: "Vídeos", aula: "aula-4", related: "Aula 4", linkKey: "aula-4-video-resumo", date: "2026-10-31", external: true },
+  { id: "aula-4-audio", title: "Áudio da Aula 04", description: "Versão em áudio com os conteúdos da Aula 04.", category: "Áudios", aula: "aula-4", related: "Aula 4", linkKey: "aula-4-audio", date: "2026-10-31", external: true },
+  { id: "aula-4-infografico", title: "Infográfico da Aula 04", description: "Infográfico com os principais conceitos da Aula 04.", category: "Infográficos e mapas", aula: "aula-4", related: "Aula 4", linkKey: "aula-4-infografico", date: "2026-10-31", external: true },
+  { id: "aula-4-mapa-mental", title: "Mapa mental da Aula 04", description: "Mapa mental com a organização dos temas da Aula 04.", category: "Infográficos e mapas", aula: "aula-4", related: "Aula 4", linkKey: "aula-4-mapa-mental", date: "2026-10-31", external: true },
   { id: "aula-3-slides", title: "Slides da Aula 03 — Responsabilidade (Accountability), Transparência (FAT/ML) e Explainable AI (XAI)", description: "Slides originais da Aula 03 em PDF.", category: "Slides", aula: "aula-3", related: "Aula 3", linkKey: "aula-3-slides", date: "2026-10-31" },
   { id: "aula-3-video-resumo", title: "Vídeo-resumo da Aula 03", description: "Vídeo curto com a síntese da Aula 03.", category: "Vídeos", aula: "aula-3", related: "Aula 3", linkKey: "aula-3-video-resumo", date: "2026-10-31", external: true },
   { id: "aula-3-audio", title: "Áudio da Aula 03", description: "Versão em áudio com os conteúdos da Aula 03.", category: "Áudios", aula: "aula-3", related: "Aula 3", linkKey: "aula-3-audio", date: "2026-10-31", external: true },

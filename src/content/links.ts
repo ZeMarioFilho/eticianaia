@@ -49,6 +49,11 @@ export const fileLinks: Record<string, string | null> = {
   "aula-3-video-resumo": aula03VideoResumo.url,
   "aula-3-infografico": aula03Infografico.url,
   "aula-3-mapa-mental": aula03MapaMental.url,
+  "aula-4-slides": aula04Slides.url,
+  "aula-4-audio": aula04Audio.url,
+  "aula-4-video-resumo": aula04VideoResumo.url,
+  "aula-4-infografico": aula04Infografico.url,
+  "aula-4-mapa-mental": aula04MapaMental.url,
 };
 
 export function getLink(key?: string): string | null {

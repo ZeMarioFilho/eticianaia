@@ -20,9 +20,9 @@ describe("cronograma das aulas", () => {
   it("deixa a Aula 06 sem data e horário até a definição com a turma", () => {
     expect(aulas.find((a) => a.number === 6)).toMatchObject({ weekday: null, date: null, time: null });
   });
-  it("as Aulas 01 a 03 estão disponíveis e a 04 a 06 em construção", () => {
+  it("as Aulas 01 a 04 estão disponíveis e a 05 e 06 em construção", () => {
     expect(aulas).toHaveLength(6);
-    expect(aulasDisponiveis.map((a) => a.number)).toEqual([1, 2, 3]);
-    expect(aulas.filter((a) => a.status === "em-construcao").map((a) => a.number)).toEqual([4, 5, 6]);
+    expect(aulasDisponiveis.map((a) => a.number)).toEqual([1, 2, 3, 4]);
+    expect(aulas.filter((a) => a.status === "em-construcao").map((a) => a.number)).toEqual([5, 6]);
   });
 });
