@@ -19,6 +19,11 @@ import aula04Audio from "@/assets/aula-04-audio.m4a.asset.json";
 import aula04VideoResumo from "@/assets/aula-04-video-resumo.mp4.asset.json";
 import aula04Infografico from "@/assets/aula-04-infografico.png.asset.json";
 import aula04MapaMental from "@/assets/aula-04-mapa-mental.png.asset.json";
+import aula05Slides from "@/assets/aula-05-slides.pdf.asset.json";
+import aula05Audio from "@/assets/aula-05-audio.m4a.asset.json";
+import aula05VideoResumo from "@/assets/aula-05-video-resumo.mp4.asset.json";
+import aula05Infografico from "@/assets/aula-05-infografico.png.asset.json";
+import aula05MapaMental from "@/assets/aula-05-mapa-mental.png.asset.json";
 
 /**
  * Configuração central dos endereços dos arquivos.
@@ -54,6 +59,11 @@ export const fileLinks: Record<string, string | null> = {
   "aula-4-video-resumo": aula04VideoResumo.url,
   "aula-4-infografico": aula04Infografico.url,
   "aula-4-mapa-mental": aula04MapaMental.url,
+  "aula-5-slides": aula05Slides.url,
+  "aula-5-audio": aula05Audio.url,
+  "aula-5-video-resumo": aula05VideoResumo.url,
+  "aula-5-infografico": aula05Infografico.url,
+  "aula-5-mapa-mental": aula05MapaMental.url,
 };
 
 export function getLink(key?: string): string | null {

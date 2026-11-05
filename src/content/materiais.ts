@@ -15,6 +15,11 @@ export type Material = {
 };
 
 export const materiais: Material[] = [
+  { id: "aula-5-slides", title: "Slides da Aula 05 — IA, Trabalho e Transformação Profissional", description: "Slides originais da Aula 05 em PDF.", category: "Slides", aula: "aula-5", related: "Aula 5", linkKey: "aula-5-slides", date: "2026-11-05" },
+  { id: "aula-5-video-resumo", title: "Vídeo-resumo da Aula 05", description: "Vídeo curto com a síntese da Aula 05.", category: "Vídeos", aula: "aula-5", related: "Aula 5", linkKey: "aula-5-video-resumo", date: "2026-11-05", external: true },
+  { id: "aula-5-audio", title: "Áudio da Aula 05", description: "Versão em áudio com os conteúdos da Aula 05.", category: "Áudios", aula: "aula-5", related: "Aula 5", linkKey: "aula-5-audio", date: "2026-11-05", external: true },
+  { id: "aula-5-infografico", title: "Infográfico da Aula 05", description: "Infográfico com os principais conceitos da Aula 05.", category: "Infográficos e mapas", aula: "aula-5", related: "Aula 5", linkKey: "aula-5-infografico", date: "2026-11-05", external: true },
+  { id: "aula-5-mapa-mental", title: "Mapa mental da Aula 05", description: "Mapa mental com a organização dos temas da Aula 05.", category: "Infográficos e mapas", aula: "aula-5", related: "Aula 5", linkKey: "aula-5-mapa-mental", date: "2026-11-05", external: true },
   { id: "aula-4-slides", title: "Slides da Aula 04 — Privacidade, Vigilância e LGPD", description: "Slides originais da Aula 04 em PDF.", category: "Slides", aula: "aula-4", related: "Aula 4", linkKey: "aula-4-slides", date: "2026-10-31" },
   { id: "aula-4-video-resumo", title: "Vídeo-resumo da Aula 04", description: "Vídeo curto com a síntese da Aula 04.", category: "Vídeos", aula: "aula-4", related: "Aula 4", linkKey: "aula-4-video-resumo", date: "2026-10-31", external: true },
   { id: "aula-4-audio", title: "Áudio da Aula 04", description: "Versão em áudio com os conteúdos da Aula 04.", category: "Áudios", aula: "aula-4", related: "Aula 4", linkKey: "aula-4-audio", date: "2026-10-31", external: true },
