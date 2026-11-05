@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { aulas } from "@/content/aulas";
 import { categorias, filterMateriais, materiais } from "@/content/materiais";
+import { getLink } from "@/content/links";
 import { MaterialAction, PageHeader } from "@/components/portal/MaterialAction";
 
 export const Route = createFileRoute("/materiais")({
@@ -36,7 +37,7 @@ function Chip({ active, children, search }: { active: boolean; children: React.R
 
 function MateriaisPage() {
   const { categoria, aula } = Route.useSearch();
-  const list = filterMateriais(materiais, { categoria, aula });
+  const list = filterMateriais(materiais.filter((m) => getLink(m.linkKey)), { categoria, aula });
   return (
     <>
       <PageHeader eyebrow="Biblioteca" title="Materiais">E-book, slides, estudos de caso, leituras, atividades e vídeos.</PageHeader>

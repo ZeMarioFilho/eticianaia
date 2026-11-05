@@ -9,10 +9,15 @@ describe("conteúdo do portal", () => {
     expect(hits.some((h) => h.chapterSlug === "capitulo-2")).toBe(true);
   });
   it("material sem link fica em preparação", () => {
-    expect(getLink("ebook-pdf")).toBeNull();
+    expect(getLink("aula-1-atividade")).toBeNull();
   });
   it("filtra por categoria e aula", () => {
     const r = filterMateriais(materiais, { categoria: "Slides", aula: "aula-1" });
     expect(r.map((m) => m.id)).toEqual(["aula-1-slides"]);
+  });
+});
+describe("e-book em PDF", () => {
+  it("e-book completo tem link para download", () => {
+    expect(getLink("ebook-pdf")).toMatch(/\.pdf$/);
   });
 });

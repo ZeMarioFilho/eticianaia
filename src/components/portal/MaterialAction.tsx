@@ -14,7 +14,7 @@ export function MaterialAction({ linkKey, external, label }: { linkKey?: string 
   }
   const kind = mediaKind(url);
   if (kind === "audio") {
-    return <audio controls preload="none" src={url} className="w-full max-w-sm" aria-label="Ouvir áudio">Seu navegador não reproduz áudio.</audio>;
+    return <audio controls preload="none" src={url} className="w-80 max-w-full" aria-label="Ouvir áudio">Seu navegador não reproduz áudio.</audio>;
   }
   if (kind === "video") {
     return (
