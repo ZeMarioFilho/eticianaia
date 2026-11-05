@@ -166,12 +166,35 @@ export const aulas: Aula[] = [
     isSample: false,
     chapter: 5, weekday: "Quinta", date: "05/11", time: "19h às 22h", status: "disponivel",
   },
-  ...([
-    [6, "Governança, Regulação e IA Responsável", null, null, null],
-  ] as const).map(([n, title, weekday, date, time]): Aula => ({
-    slug: `aula-${n}`, number: n, title, description: "", topics: [], materials: [], caseStudies: [], extras: [],
-    isSample: false, chapter: n, weekday, date, time, status: "em-construcao",
-  })),
+  {
+    slug: "aula-6",
+    number: 6,
+    title: "Governança, Regulação e IA Responsável",
+    description: "Quem deve decidir os limites da inteligência artificial, supervisionar seus usos e responder quando algo dá errado? A aula apresenta a governança como responsabilidade compartilhada entre governos, organizações, desenvolvedores e sociedade. Discute os princípios de uma IA responsável — direitos humanos, sustentabilidade, inclusão, transparência, justiça, accountability e supervisão humana — e a regulação no mundo, com a abordagem baseada em riscos do AI Act europeu e a construção da regulamentação brasileira. Examina como transformar ética em práticas organizacionais: cultura ética, gestão de riscos, auditoria, documentação, monitoramento e prestação de contas. Ressalta a importância de compreender, questionar e intervir em decisões automatizadas, cuja responsabilidade não desaparece com a automação. Casos de reconhecimento facial, AI Act e princípios da UNESCO orientam o debate sobre inovação, liberdade e proteção da sociedade. Ao final, reflete sobre os futuros possíveis da IA como resultado de escolhas humanas e da participação social.",
+    topics: [
+      "Governança de IA: quem decide, supervisiona e responde",
+      "Responsabilidade compartilhada e accountability",
+      "Princípios de IA responsável: direitos humanos, sustentabilidade, inclusão, transparência e justiça",
+      "AI Act europeu e regulação baseada em níveis de risco",
+      "Regulamentação brasileira: inovação e proteção de direitos",
+      "Governança organizacional: cultura ética, políticas, processos e controles",
+      "Gestão de riscos, auditoria, documentação e monitoramento",
+      "Supervisão humana: compreender, questionar e intervir em decisões automatizadas",
+      "Casos reais: reconhecimento facial, AI Act e princípios da UNESCO",
+      "Futuros possíveis da IA: participação social, liberdade e proteção da sociedade",
+    ],
+    slidesKey: "aula-6-slides",
+    materials: [
+      { title: "Vídeo-resumo da Aula 06", description: "Síntese da aula em vídeo curto.", linkKey: "aula-6-video-resumo" },
+      { title: "Áudio da Aula 06", description: "Os conteúdos da aula em formato de áudio.", linkKey: "aula-6-audio" },
+      { title: "Infográfico", description: "Os principais conceitos da aula em uma imagem.", linkKey: "aula-6-infografico" },
+      { title: "Mapa mental", description: "A organização dos temas da aula.", linkKey: "aula-6-mapa-mental" },
+    ],
+    caseStudies: [],
+    extras: [],
+    isSample: false,
+    chapter: 6, weekday: null, date: null, time: null, status: "disponivel",
+  },
 ];
 
 export const aulasDisponiveis = aulas.filter((a) => a.status === "disponivel");

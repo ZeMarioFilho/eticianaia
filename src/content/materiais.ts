@@ -15,6 +15,11 @@ export type Material = {
 };
 
 export const materiais: Material[] = [
+  { id: "aula-6-slides", title: "Slides da Aula 06 — Governança, Regulação e IA Responsável", description: "Slides originais da Aula 06 em PDF.", category: "Slides", aula: "aula-6", related: "Aula 6", linkKey: "aula-6-slides", date: "2026-11-05" },
+  { id: "aula-6-video-resumo", title: "Vídeo-resumo da Aula 06", description: "Vídeo curto com a síntese da Aula 06.", category: "Vídeos", aula: "aula-6", related: "Aula 6", linkKey: "aula-6-video-resumo", date: "2026-11-05", external: true },
+  { id: "aula-6-audio", title: "Áudio da Aula 06", description: "Versão em áudio com os conteúdos da Aula 06.", category: "Áudios", aula: "aula-6", related: "Aula 6", linkKey: "aula-6-audio", date: "2026-11-05", external: true },
+  { id: "aula-6-infografico", title: "Infográfico da Aula 06", description: "Infográfico com os principais conceitos da Aula 06.", category: "Infográficos e mapas", aula: "aula-6", related: "Aula 6", linkKey: "aula-6-infografico", date: "2026-11-05", external: true },
+  { id: "aula-6-mapa-mental", title: "Mapa mental da Aula 06", description: "Mapa mental com a organização dos temas da Aula 06.", category: "Infográficos e mapas", aula: "aula-6", related: "Aula 6", linkKey: "aula-6-mapa-mental", date: "2026-11-05", external: true },
   { id: "aula-5-slides", title: "Slides da Aula 05 — IA, Trabalho e Transformação Profissional", description: "Slides originais da Aula 05 em PDF.", category: "Slides", aula: "aula-5", related: "Aula 5", linkKey: "aula-5-slides", date: "2026-11-05" },
   { id: "aula-5-video-resumo", title: "Vídeo-resumo da Aula 05", description: "Vídeo curto com a síntese da Aula 05.", category: "Vídeos", aula: "aula-5", related: "Aula 5", linkKey: "aula-5-video-resumo", date: "2026-11-05", external: true },
   { id: "aula-5-audio", title: "Áudio da Aula 05", description: "Versão em áudio com os conteúdos da Aula 05.", category: "Áudios", aula: "aula-5", related: "Aula 5", linkKey: "aula-5-audio", date: "2026-11-05", external: true },
