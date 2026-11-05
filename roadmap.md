@@ -62,4 +62,4 @@
 ## Materiais da Aula 06
 - [x] Incluir slides, vídeo-resumo, áudio, infográfico e mapa mental na aula e na biblioteca.
 - [x] Disponibilizar a aula com resumo e conteúdos baseados nos slides, preservando data e horário indefinidos.
-- [ ] Verificar testes, arquivos e páginas no navegador.
+- [x] Verificar os 74 testes, downloads, filtro da biblioteca e card com data pendente; janela de vídeo cabe no computador e no celular.
