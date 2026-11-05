@@ -24,9 +24,9 @@ export function MaterialAction({ linkKey, external, label }: { linkKey?: string 
             <Play className="size-4" aria-hidden /> Assistir vídeo
           </Button>
         </DialogTrigger>
-        <DialogContent className="max-w-3xl p-2 sm:p-4" aria-label="Assistir vídeo">
+        <DialogContent className="w-fit max-w-[95vw] max-h-[90vh] justify-items-center p-2 pt-10 sm:p-4 sm:pt-10" aria-label="Assistir vídeo">
           <DialogTitle className="sr-only">Vídeo-resumo</DialogTitle>
-          <video controls autoPlay playsInline src={url} className="w-full rounded-md bg-muted">Seu navegador não reproduz vídeo.</video>
+          <video controls autoPlay playsInline src={url} className="block max-h-[calc(90vh-4rem)] w-auto max-w-full rounded-md bg-muted object-contain">Seu navegador não reproduz vídeo.</video>
         </DialogContent>
       </Dialog>
     );
