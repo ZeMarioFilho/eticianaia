@@ -58,3 +58,8 @@
 - [x] Subir slides, vídeo-resumo, áudio, infográfico e mapa mental enviados pelo autor.
 - [x] Resumo e conteúdos da aula redigidos a partir dos slides (Capítulo 4 do e-book); aula passada a disponível.
 - [x] Atualizar aulas, links, materiais, testes e cronograma; verificar as páginas no navegador.
+
+## Materiais da Aula 06
+- [x] Incluir slides, vídeo-resumo, áudio, infográfico e mapa mental na aula e na biblioteca.
+- [x] Disponibilizar a aula com resumo e conteúdos baseados nos slides, preservando data e horário indefinidos.
+- [x] Verificar os 74 testes, downloads, filtro da biblioteca e card com data pendente; janela de vídeo cabe no computador e no celular.
