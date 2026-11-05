@@ -1,6 +1,7 @@
-import { Download, ExternalLink, Clock } from "lucide-react";
+import { Download, ExternalLink, Clock, Play } from "lucide-react";
 import { getLink } from "@/content/links";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 export function MaterialAction({ linkKey, external, label }: { linkKey?: string | undefined; external?: boolean | undefined; label?: string | undefined }) {
   const url = getLink(linkKey);
@@ -16,7 +17,19 @@ export function MaterialAction({ linkKey, external, label }: { linkKey?: string 
     return <audio controls preload="none" src={url} className="w-full max-w-sm" aria-label="Ouvir áudio">Seu navegador não reproduz áudio.</audio>;
   }
   if (kind === "video") {
-    return <video controls preload="metadata" playsInline src={url} className="w-full max-w-md rounded-md border bg-muted" aria-label="Assistir vídeo">Seu navegador não reproduz vídeo.</video>;
+    return (
+      <Dialog>
+        <DialogTrigger asChild>
+          <Button size="sm" variant="outline">
+            <Play className="size-4" aria-hidden /> Assistir vídeo
+          </Button>
+        </DialogTrigger>
+        <DialogContent className="max-w-3xl p-2 sm:p-4" aria-label="Assistir vídeo">
+          <DialogTitle className="sr-only">Vídeo-resumo</DialogTitle>
+          <video controls autoPlay playsInline src={url} className="w-full rounded-md bg-muted">Seu navegador não reproduz vídeo.</video>
+        </DialogContent>
+      </Dialog>
+    );
   }
   if (kind === "image") {
     const name = decodeURIComponent(url.split("/").pop() ?? "imagem.png");
