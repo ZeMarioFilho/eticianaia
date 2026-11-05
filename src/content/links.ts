@@ -8,6 +8,7 @@ import aula02Audio from "@/assets/aula-02-audio.m4a.asset.json";
 import aula02VideoResumo from "@/assets/aula-02-video-resumo.mp4.asset.json";
 import aula02Infografico from "@/assets/aula-02-infografico.png.asset.json";
 import aula02MapaMental from "@/assets/aula-02-mapa-mental.png.asset.json";
+import ebookPdf from "@/assets/ebook.pdf.asset.json";
 import planoEnsino from "@/assets/plano-de-ensino.pdf.asset.json";
 import aula03Slides from "@/assets/aula-03-slides.pdf.asset.json";
 import aula03Audio from "@/assets/aula-03-audio.m4a.asset.json";
@@ -36,7 +37,7 @@ import aula06MapaMental from "@/assets/aula-06-mapa-mental.png.asset.json";
  * Links `null` exibem "Material em preparação" na interface.
  */
 export const fileLinks: Record<string, string | null> = {
-  "ebook-pdf": null,
+  "ebook-pdf": ebookPdf.url,
   "plano-ensino-pdf": planoEnsino.url,
   "aula-1-slides": aula01Slides.url,
   "aula-1-audio": aula01Audio.url,
