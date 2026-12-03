@@ -106,7 +106,7 @@ export const aulas: Aula[] = [
     caseStudies: [],
     extras: [],
     isSample: false,
-    chapter: 3, weekday: "Sábado", date: "31/10", time: "08h às 12h", status: "disponivel",
+    chapter: 3, weekday: "Sexta", date: "30/10", time: "19h às 22h", status: "disponivel",
   },
   {
     slug: "aula-4",
@@ -135,7 +135,7 @@ export const aulas: Aula[] = [
     caseStudies: [],
     extras: [],
     isSample: false,
-    chapter: 4, weekday: "Sábado", date: "31/10", time: "13h às 17h", status: "disponivel",
+    chapter: 4, weekday: "Sábado", date: "31/10", time: "08h às 12h", status: "disponivel",
   },
   {
     slug: "aula-5",
@@ -164,7 +164,7 @@ export const aulas: Aula[] = [
     caseStudies: [],
     extras: [],
     isSample: false,
-    chapter: 5, weekday: "Quinta", date: "05/11", time: "19h às 22h", status: "disponivel",
+    chapter: 5, weekday: "Sábado", date: "31/10", time: "13h às 17h", status: "disponivel",
   },
   {
     slug: "aula-6",
@@ -193,7 +193,7 @@ export const aulas: Aula[] = [
     caseStudies: [],
     extras: [],
     isSample: false,
-    chapter: 6, weekday: null, date: null, time: null, status: "disponivel",
+    chapter: 6, weekday: "Quinta", date: "05/11", time: "19h às 22h", status: "disponivel",
   },
 ];
 

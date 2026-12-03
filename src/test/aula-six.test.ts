@@ -18,8 +18,8 @@ describe("materiais da Aula 06", () => {
     }
     expect(getLink(aula?.slidesKey)).toMatch(/aula-06-slides\.pdf$/);
   });
-  it("mantém a reposição sem data e horário mesmo com materiais disponíveis", () => {
-    expect(getAula("aula-6")).toMatchObject({ weekday: null, date: null, time: null });
+  it("registra a Aula 06 em quinta 05/11, das 19h às 22h", () => {
+    expect(getAula("aula-6")).toMatchObject({ weekday: "Quinta", date: "05/11", time: "19h às 22h" });
   });
   it("preserva os tipos dos arquivos para reprodução e download", () => {
     expect(mediaKind(getLink("aula-6-audio") ?? "")).toBe("audio");
