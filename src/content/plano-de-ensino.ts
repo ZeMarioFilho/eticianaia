@@ -2,7 +2,7 @@
 export const planoDeEnsino = {
   curso: "Especialização em Inteligência Artificial (I.A) e Machine Learning",
   disciplina: "Ética e Implicações Sociais da IA",
-  cargaHoraria: "30 h",
+  cargaHoraria: "20 h",
   ementa:
     "Examina criticamente os impactos éticos, legais e sociais do desenvolvimento e da implantação de sistemas de Inteligência Artificial. A disciplina promove discussões sobre viés algorítmico, justiça (fairness), responsabilidade (accountability), transparência, privacidade de dados e os impactos da automação no mercado de trabalho. Também são exploradas diretrizes e frameworks para o desenvolvimento de IA responsável e as iniciativas de regulamentação em curso no Brasil e no mundo.",
   conteudo: [
