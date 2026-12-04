@@ -67,3 +67,7 @@
 ## Calendário de aulas confirmado
 - [x] Aplicar o calendário informado pelo autor: 23/10 Sex A01, 29/10 Qui A02, 30/10 Sex A03, 31/10 Sáb 08h–12h A04, 31/10 Sáb 13h–17h A05, 05/11 Qui A06.
 - [x] Atualizar testes de cronograma e da Aula 06 e confirmar os cards na página inicial e em Aulas.
+
+## Datas da turma REMEARP444003 corrigidas
+- [x] Aplicar abril de 2027: 02/04 19h–22h, 03/04 08h–12h30, 16/04 19h–22h, 17/04 08h–12h30.
+- [x] Atualizar testes de turma e confirmar as duas abas no navegador.

@@ -8,10 +8,10 @@ export const turmas: Turma[] = [
   {
     code: "REMEARP444003", year: 2027, label: "Turma REMEARP444003 (2027)", concluded: false,
     sessoes: [
-      { aula: 1, weekday: "Terça", date: "02/03/2027", time: "19h às 22h" },
-      { aula: 2, weekday: "Quarta", date: "03/03/2027", time: "08h às 12h30" },
-      { aula: 3, weekday: "Terça", date: "16/03/2027", time: "19h às 22h" },
-      { aula: 4, weekday: "Quarta", date: "17/03/2027", time: "08h às 12h30" },
+      { aula: 1, weekday: "Sexta", date: "02/04/2027", time: "19h às 22h" },
+      { aula: 2, weekday: "Sábado", date: "03/04/2027", time: "08h às 12h30" },
+      { aula: 3, weekday: "Sexta", date: "16/04/2027", time: "19h às 22h" },
+      { aula: 4, weekday: "Sábado", date: "17/04/2027", time: "08h às 12h30" },
     ],
   },
   {

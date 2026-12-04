@@ -9,10 +9,10 @@ describe("cronograma por turma", () => {
   });
   it("REMEARP444003 tem apenas as 4 aulas informadas", () => {
     expect(fmt("REMEARP444003")).toEqual([
-      "1 Terça 02/03/2027 19h às 22h",
-      "2 Quarta 03/03/2027 08h às 12h30",
-      "3 Terça 16/03/2027 19h às 22h",
-      "4 Quarta 17/03/2027 08h às 12h30",
+      "1 Sexta 02/04/2027 19h às 22h",
+      "2 Sábado 03/04/2027 08h às 12h30",
+      "3 Sexta 16/04/2027 19h às 22h",
+      "4 Sábado 17/04/2027 08h às 12h30",
     ]);
   });
   it("REMEARP444002 mantém as 6 aulas de 2026", () => {
