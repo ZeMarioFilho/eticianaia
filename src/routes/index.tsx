@@ -1,8 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookOpen, Library } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { aulas } from "@/content/aulas";
-import { AulaCards } from "@/components/portal/AulaCard";
+import { TurmaAulas } from "@/components/portal/TurmaAulas";
 import { recentes } from "@/content/materiais";
 import { MaterialAction } from "@/components/portal/MaterialAction";
 import { planoDeEnsino as plano } from "@/content/plano-de-ensino";
@@ -52,7 +51,7 @@ function Index() {
           <h2 className="text-3xl">Aulas</h2>
           <Link to="/aulas" className="text-sm font-semibold text-primary hover:underline">Ver todas</Link>
         </div>
-        <div className="mt-6"><AulaCards aulas={aulas} /></div>
+        <div className="mt-6"><TurmaAulas /></div>
       </section>
 
       <section className="bg-muted/60">

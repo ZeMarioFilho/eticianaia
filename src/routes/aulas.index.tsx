@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { aulas } from "@/content/aulas";
-import { AulaCards } from "@/components/portal/AulaCard";
+import { TurmaAulas } from "@/components/portal/TurmaAulas";
 import { PageHeader } from "@/components/portal/MaterialAction";
 
 export const Route = createFileRoute("/aulas/")({
@@ -22,9 +21,7 @@ function AulasPage() {
     <>
       <PageHeader eyebrow="Disciplina" title="Aulas">Resumos, conteúdos, slides e vídeos complementares de cada encontro.</PageHeader>
       <div className="mx-auto w-full max-w-6xl px-5 py-12">
-        {aulas.length === 0 ? <p>Nenhuma aula cadastrada ainda.</p> : (
-          <AulaCards aulas={aulas} />
-        )}
+        <TurmaAulas />
         <p className="mt-8 text-sm text-muted-foreground">As aulas em construção serão liberadas aqui ao longo da disciplina.</p>
       </div>
     </>
